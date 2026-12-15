@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>¡Tu lugar está confirmado! · Diseña tu Año 2027 | RealMente</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Mulish:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: radial-gradient(circle at 20% 0%, #2e0981 0%, #170730 52%, #0e041d 100%);
+      --card: rgba(29, 11, 56, 0.88);
+      --border: rgba(166, 105, 218, 0.32);
+      --text: #f8efff;
+      --muted: #cbb7e8;
+      --turq: #2ad2c5;
+      --gold: #c5a059;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Mulish', -apple-system, BlinkMacSystemFont, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      line-height: 1.55;
+    }
+    .shell {
+      width: 100%;
+      max-width: 520px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 32px 26px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(12px);
+      text-align: center;
+    }
+    .brand {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+    .brand img {
+      width: 52px;
+      height: auto;
+      filter: drop-shadow(0 4px 14px rgba(42, 210, 197, 0.25));
+    }
+    .success-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: rgba(42, 210, 197, 0.16);
+      border: 2px solid var(--turq);
+      font-size: 28px;
+      margin-bottom: 12px;
+      color: var(--turq);
+    }
+    .eyebrow {
+      font-family: 'Jost', sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    h1 {
+      font-family: 'Jost', sans-serif;
+      font-size: 25px;
+      line-height: 1.24;
+      font-weight: 700;
+      color: #ffffff;
+    }
+    .subtitle {
+      color: var(--muted);
+      font-size: 14.8px;
+      margin-top: 12px;
+    }
+    .details-card {
+      text-align: left;
+      margin-top: 18px;
+      padding: 16px 18px;
+      border-radius: 16px;
+      background: rgba(14, 4, 29, 0.62);
+      border: 1px solid rgba(197, 160, 89, 0.35);
+      font-size: 14px;
+    }
+    .tz-pill {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(42, 210, 197, 0.14);
+      border: 1px solid rgba(42, 210, 197, 0.5);
+      color: var(--turq);
+      font-family: 'Jost', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tz-panel {
+      margin-top: 10px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(29, 11, 56, 0.85);
+      border: 1px solid rgba(42, 210, 197, 0.3);
+      font-size: 13px;
+      color: var(--text);
+    }
+    .tz-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 4px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .tz-row:last-child { border-bottom: none; }
+    .step-box {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px dashed rgba(166, 105, 218, 0.24);
+    }
+    .step-tag {
+      display: block;
+      font-family: 'Jost', sans-serif;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--gold);
+      font-weight: 700;
+    }
+    .step-desc {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    .btn {
+      width: 100%;
+      margin-top: 11px;
+      padding: 15px 20px;
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #2ad2c5 0%, #1eb5aa 100%);
+      color: #0e041d;
+      font-family: 'Jost', sans-serif;
+      font-size: 15.5px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.2s;
+      text-decoration: none;
+      display: inline-block;
+      text-align: center;
+    }
+    .btn:hover { transform: translateY(-1px); box-shadow: 0 10px 26px rgba(42, 210, 197, 0.3); }
+    .btn-outline {
+      background: rgba(197, 160, 89, 0.11);
+      color: var(--text);
+      border: 1px solid rgba(197, 160, 89, 0.65);
+      font-size: 14.5px;
+      padding: 13px 18px;
+    }
+    .btn-outline:hover { box-shadow: 0 8px 22px rgba(197, 160, 89, 0.22); }
+    .btn-wa {
+      background: #25d366;
+      color: #072210;
+    }
+    .btn-wa:hover { box-shadow: 0 10px 26px rgba(37, 211, 102, 0.35); }
+    .hidden { display: none !important; }
+    .footer-note {
+      margin-top: 22px;
+      text-align: center;
+      font-size: 12.5px;
+      color: rgba(203, 183, 232, 0.72);
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <div class="brand">
+      <img src="/logo-loto.png" alt="RealMente · Marbelis Montero" />
+    </div>
+
+    <div id="loading" style="padding:32px 0;color:var(--muted);">
+      Preparando tu bienvenida...
+    </div>
+
+    <div id="error-box" class="hidden" style="padding:12px 0;">
+      <div class="eyebrow" style="color:#ff9dad;">Enlace no encontrado</div>
+      <h1 style="font-size:21px;margin-bottom:10px;">No pudimos cargar tu acceso personal</h1>
+      <p id="error-text" class="subtitle" style="margin-bottom:16px;"></p>
+      <a id="error-wa" class="btn btn-outline" href="#" target="_blank" rel="noopener">Escribirle a Marbelis por WhatsApp</a>
+    </div>
+
+    <section id="welcome-view" class="hidden">
+      <div class="success-badge">✓</div>
+      <div class="eyebrow">¡Tu lugar está confirmado!</div>
+      <h1><span id="buyer-greeting">Acabas</span> de elegirte y abrir un viaje sin vuelta atrás.</h1>
+
+      <p class="subtitle">
+        Tómate un segundo para honrar lo que acabas de hacer: hoy decidiste <strong style="color:#fff;">invertir en ti</strong>, priorizar tu crecimiento y apostarle a una versión más libre y consciente de ti mismo/a.<br /><br />
+        Y lo más hermoso es que vienes desde la <strong style="color:var(--turq);">expansión</strong>: al elegir tu propia transformación, también elegiste compartir, regalar bondad y sembrar abundancia en la vida de otras personas. Todo lo que das con amor vuelve multiplicado.<br /><br />
+        El <strong style="color:#fff;">1 de enero de 2027 a las 5:00 p.m. (hora Argentina)</strong> comenzamos 5 semanas de inmersión con PNL, hipnosis, reprogramación y energía para transformar tus creencias de raíz y hacer de este <strong style="color:#fff;">2027 —Año 11/2—</strong> el mejor año de tu vida.
+      </p>
+
+      <div class="details-card">
+        <p><strong style="color:var(--gold);">📅 Agenda este momento como sagrado:</strong><br /><span id="ok-start">1 de enero de 2027 · 5:00 p.m. (hora Argentina)</span></p>
+        <button id="btn-tz-toggle" class="tz-pill" type="button">🕒 Mira tu horario aquí</button>
+        <div id="tz-panel" class="tz-panel hidden"></div>
+        <p style="margin-top:12px;color:#e9dbfc;">Sé que puede ser retador por las fiestas de fin de año, pero te invito a que por primera vez comiences el Año Nuevo con la decisión más importante de tu vida: <strong style="color:#fff;">elegirte</strong>. Porque si quieres resultados diferentes, tienes que hacer acciones diferentes.</p>
+      </div>
+
+      <!-- PASO 1: ENTREGAR REGALOS -->
+      <div id="step-gifts" class="step-box">
+        <span class="step-tag">Paso 1 · Comparte abundancia (<span id="gifts-label">Tienes 2 regalos</span>)</span>
+        <p id="gifts-desc" class="step-desc">Envía tus invitaciones exclusivas a personas nuevas que sepas que están listas para cambiar su vida (válidas hasta el 28 de diciembre).</p>
+        <a id="btn-gifts-link" class="btn" href="/regalo" target="_blank" rel="noopener">🎁 Entrar a entregar mis regalos</a>
+      </div>
+
+      <!-- PASO 2: PDF GUIA DE INICIO Y NORMAS -->
+      <div class="step-box">
+        <span class="step-tag">Paso 2 · Prepárate antes de entrar</span>
+        <p class="step-desc">Descarga las normas del grupo y tu consigna obligatoria antes del 1 de enero.</p>
+        <a class="btn btn-outline" href="/guia-inicio-2027.pdf" target="_blank" rel="noopener">📄 Descargar Guía de Inicio y Normas (PDF)</a>
+      </div>
+
+      <!-- PASO 3: GRUPO DE WHATSAPP -->
+      <div class="step-box">
+        <span class="step-tag">Paso 3 · Súmate a la comunidad del programa</span>
+        <p class="step-desc">Cuando hayas enviado tus regalos y descargado tu guía, ingresa al grupo exclusivo.</p>
+        <a id="btn-welcome-link" class="btn btn-wa" href="#" target="_blank" rel="noopener">💬 INGRESAR AL GRUPO DE WHATSAPP</a>
+      </div>
+    </section>
+
+    <div class="footer-note">RealMente · Marbelis Montero</div>
+  </main>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const token = (params.get("k") || params.get("token") || "").trim();
+    let waDefault = "5491134035203";
+
+    function buildTimezonePanel() {
+      const panel = document.getElementById("tz-panel");
+      if (!panel) return;
+      const eventDate = new Date("2027-01-01T17:00:00-03:00");
+      const fmt = (tz) => {
+        try {
+          return eventDate.toLocaleTimeString("es-AR", {
+            timeZone: tz,
+            hour: "numeric",
+            minute: "2-digit",
+            hour12: true
+          });
+        } catch {
+          return "—";
+        }
+      };
+      let localTz = "";
+      try { localTz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch {}
+      const zones = [
+        ["🇦🇷 Argentina / 🇨🇱 Chile / 🇺🇾 Uruguay", "America/Argentina/Buenos_Aires"],
+        ["🇻🇪 Venezuela / 🇧🇴 Bolivia / 🇩🇴 Rep. Dom.", "America/Caracas"],
+        ["🇨🇴 Colombia / 🇵🇪 Perú / 🇪🇨 Ecuador / 🇺🇸 Miami", "America/Bogota"],
+        ["🇲🇽 México (CDMX) / 🇨🇷 Costa Rica", "America/Mexico_City"],
+        ["🇪🇸 España (Madrid)", "Europe/Madrid"]
+      ];
+      let html = localTz
+        ? `<div class="tz-row" style="color:var(--turq);font-weight:700;"><span>📍 Tu horario detectado</span><span>${fmt(localTz)}</span></div>`
+        : "";
+      html += zones
+        .map(([label, tz]) => `<div class="tz-row"><span>${label}</span><strong>${fmt(tz)}</strong></div>`)
+        .join("");
+      const calUrl = "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" +
+        encodeURIComponent("Diseña tu Año 2027 · Encuentro 1 (RealMente)") +
+        "&dates=20270101T200000Z/20270101T220000Z&details=" +
+        encodeURIComponent("Primer encuentro en vivo de Diseña tu Año 2027 con Marbelis Montero.");
+      html += `<div style="margin-top:10px;text-align:center;"><a href="${calUrl}" target="_blank" rel="noopener" style="color:var(--gold);font-weight:700;text-decoration:underline;">📅 Agregar a Google Calendar</a></div>`;
+      panel.innerHTML = html;
+    }
+
+    document.getElementById("btn-tz-toggle").addEventListener("click", () => {
+      const panel = document.getElementById("tz-panel");
+      if (!panel.innerHTML) buildTimezonePanel();
+      panel.classList.toggle("hidden");
+    });
+
+    async function init() {
+      const loadingEl = document.getElementById("loading");
+      const welcomeEl = document.getElementById("welcome-view");
+      const errorEl = document.getElementById("error-box");
+      const giftsBtn = document.getElementById("btn-gifts-link");
+      const welcomeBtn = document.getElementById("btn-welcome-link");
+
+      if (!token) {
+        loadingEl.classList.add("hidden");
+        document.getElementById("gifts-label").textContent = "Comparte tus regalos";
+        document.getElementById("gifts-desc").textContent = "Si aún no tienes a mano tu enlace personal para enviar tus invitaciones de regalo, pídeselo a Marbelis por WhatsApp.";
+        giftsBtn.textContent = "💬 Pedir mi enlace de regalos a Marbelis";
+        giftsBtn.href = `https://wa.me/${waDefault}?text=${encodeURIComponent("¡Hola Marbelis! Ya me sumé a Diseña tu Año 2027 y quiero mi enlace personal para entregar mis invitaciones de regalo.")}`;
+        welcomeBtn.href = `https://wa.me/${waDefault}?text=${encodeURIComponent("¡Hola Marbelis! Ya tengo mi lugar en Diseña tu Año 2027. ¡Quiero sumarme al grupo de participantes!")}`;
+        welcomeBtn.textContent = "💬 RECIBIR ACCESO AL GRUPO POR WHATSAPP";
+        welcomeEl.classList.remove("hidden");
+        return;
+      }
+
+      try {
+        const res = await fetch(`/api/invitations?action=kit&token=${encodeURIComponent(token)}`);
+        const data = await res.json();
+        loadingEl.classList.add("hidden");
+
+        if (!res.ok || !data.ok) {
+          document.getElementById("error-text").textContent = data.error || "Verifica el enlace que te envió Marbelis.";
+          document.getElementById("error-wa").href = `https://wa.me/${waDefault}?text=${encodeURIComponent("Hola Marbelis, necesito ayuda con mi enlace de bienvenida para Diseña tu Año 2027.")}`;
+          errorEl.classList.remove("hidden");
+          return;
+        }
+
+        const { buyer, passes, edition } = data;
+        if (edition && edition.whatsappMarbelis) {
+          waDefault = edition.whatsappMarbelis;
+        }
+        if (edition && edition.startLabel) {
+          document.getElementById("ok-start").textContent = edition.startLabel.replace("(ARG)", "(hora Argentina)");
+        }
+
+        document.getElementById("buyer-greeting").textContent = `${buyer.name}, acabas`;
+
+        const availCount = passes.filter((p) => p.status === "DISPONIBLE").length;
+        const totalCount = passes.length;
+        if (availCount > 0) {
+          document.getElementById("gifts-label").textContent = `Tienes ${availCount} ${availCount === 1 ? "regalo disponible" : "regalos disponibles"}`;
+        } else {
+          document.getElementById("gifts-label").textContent = `Tus ${totalCount} regalos ya están entregados`;
+          document.getElementById("gifts-desc").textContent = "Puedes entrar en cualquier momento a ver quiénes activaron tus invitaciones.";
+          giftsBtn.textContent = "🎁 Ver el estado de mis regalos";
+        }
+
+        giftsBtn.href = `/regalo?k=${encodeURIComponent(token)}`;
+
+        if (edition && edition.welcomeGroupUrl) {
+          welcomeBtn.href = edition.welcomeGroupUrl;
+          welcomeBtn.textContent = "💬 INGRESAR AL GRUPO DE WHATSAPP";
+        } else {
+          const msg = `¡Hola Marbelis! Soy ${buyer.name}. Ya tengo mi lugar en Diseña tu Año 2027 y quiero ingresar al grupo de participantes.`;
+          welcomeBtn.href = `https://wa.me/${waDefault}?text=${encodeURIComponent(msg)}`;
+          welcomeBtn.textContent = "💬 RECIBIR ACCESO POR WHATSAPP";
+        }
+
+        welcomeEl.classList.remove("hidden");
+      } catch {
+        loadingEl.classList.add("hidden");
+        document.getElementById("error-text").textContent = "Error de conexión. Intenta recargar la página.";
+        document.getElementById("error-wa").href = `https://wa.me/${waDefault}`;
+        errorEl.classList.remove("hidden");
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>
