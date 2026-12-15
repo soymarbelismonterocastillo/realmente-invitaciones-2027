@@ -439,13 +439,17 @@
         if (data.edition && data.edition.welcomeGroupUrl) {
           welcomeBtn.href = data.edition.welcomeGroupUrl;
           welcomeBtn.textContent = "Entrar al grupo de Diseña tu Año 2027";
+          showOnly(viewSuccess);
+          setTimeout(() => {
+            window.location.href = data.edition.welcomeGroupUrl;
+          }, 1500);
         } else {
           const wa = (data.edition && data.edition.whatsappMarbelis) || waDefault;
           const msg = `¡Hola Marbelis! Soy ${data.guestName}. Acabo de activar mi invitación de ${data.buyerName} (código ${data.code}) para Diseña tu Año 2027. ¡Quiero sumarme al grupo de participantes!`;
           welcomeBtn.href = `https://wa.me/${wa}?text=${encodeURIComponent(msg)}`;
           welcomeBtn.textContent = "Recibir acceso por WhatsApp con Marbelis";
+          showOnly(viewSuccess);
         }
-        showOnly(viewSuccess);
       } catch {
         showMsg(errBox, "Error de conexión. Intenta nuevamente.");
         btn.disabled = false;
