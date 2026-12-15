@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel de Invitaciones · Diseña tu Año 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Mulish:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #120624;
+      --panel: #1d0b38;
+      --border: rgba(166, 105, 218, 0.28);
+      --text: #f8efff;
+      --muted: #cbb7e8;
+      --turq: #2ad2c5;
+      --gold: #c5a059;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Mulish', -apple-system, BlinkMacSystemFont, sans-serif;
+      padding: 24px 16px 60px;
+      line-height: 1.5;
+    }
+    .wrap { max-width: 980px; margin: 0 auto; }
+    .login-card {
+      max-width: 390px;
+      margin: 70px auto;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 30px 24px;
+      text-align: center;
+    }
+    h1, h2, h3 { font-family: 'Jost', sans-serif; color: #fff; }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+    input[type="text"], input[type="password"], input[type="url"] {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 11px;
+      border: 1px solid rgba(166, 105, 218, 0.35);
+      background: rgba(12, 3, 24, 0.78);
+      color: #fff;
+      font-family: inherit;
+      font-size: 14.5px;
+      outline: none;
+    }
+    input:focus { border-color: var(--turq); }
+    .chips {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 12px 0;
+    }
+    .chip {
+      padding: 9px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.04);
+      color: var(--muted);
+      font-family: 'Jost', sans-serif;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .chip.active {
+      background: rgba(42, 210, 197, 0.16);
+      border-color: var(--turq);
+      color: var(--turq);
+    }
+    .btn {
+      padding: 12px 18px;
+      border-radius: 999px;
+      border: none;
+      font-family: 'Jost', sans-serif;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn-turq { background: linear-gradient(135deg, #2ad2c5 0%, #1eb5aa 100%); color: #0e041d; }
+    .btn-wa { background: #25d366; color: #072210; }
+    .btn-sm { padding: 6px 11px; font-size: 12.5px; border-radius: 999px; border: 1px solid var(--border); background: rgba(255,255,255,0.06); color: var(--text); cursor: pointer; }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .stat {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+    }
+    .stat .num { font-family: 'Jost', sans-serif; font-size: 30px; font-weight: 700; color: var(--turq); }
+    .stat .lbl { font-size: 13px; color: var(--muted); }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .tab {
+      padding: 9px 16px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.05);
+      color: var(--muted);
+      border: 1px solid transparent;
+      font-family: 'Jost', sans-serif;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tab.active {
+      background: #4c078c;
+      color: #fff;
+      border-color: rgba(42, 210, 197, 0.45);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+    th, td {
+      padding: 10px 8px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      text-align: left;
+      vertical-align: top;
+    }
+    th { color: var(--gold); font-family: 'Jost', sans-serif; font-weight: 600; }
+    .pill {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+    .pill.DISPONIBLE { background: rgba(42,210,197,0.16); color: var(--turq); }
+    .pill.CANJEADO { background: rgba(197,160,89,0.2); color: var(--gold); }
+    .pill.REVOCADO { background: rgba(255,100,120,0.18); color: #ffb3be; }
+    .table-scroll { overflow-x: auto; }
+    .created-box {
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 14px;
+      background: rgba(42, 210, 197, 0.1);
+      border: 1px solid rgba(42, 210, 197, 0.45);
+    }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 640px) { .row-2 { grid-template-columns: 1fr; } }
+    label { display: block; font-size: 13px; color: var(--muted); margin: 10px 0 5px; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <!-- LOGIN -->
+  <section id="login-view" class="login-card">
+    <img src="/logo-loto.png" alt="RealMente" style="width:46px;margin-bottom:10px;" />
+    <h2 style="margin-bottom:6px;">Panel Privado RealMente</h2>
+    <p style="font-size:14px;color:var(--muted);margin-bottom:18px;">Invitaciones · Diseña tu Año 2027</p>
+    <input id="pin-input" type="password" placeholder="Ingresa tu clave de acceso" />
+    <button id="btn-login" class="btn btn-turq" style="width:100%;margin-top:14px;" type="button">Entrar al panel</button>
+    <p id="login-err" style="color:#ff9dad;font-size:13.5px;margin-top:10px;"></p>
+  </section>
+
+  <!-- DASHBOARD -->
+  <main id="dash-view" class="wrap" style="display:none;">
+    <div class="topbar">
+      <div>
+        <div style="font-size:12px;letter-spacing:0.18em;color:var(--gold);font-weight:700;text-transform:uppercase;">Control en vivo</div>
+        <h1 id="ed-title">Diseña tu Año 2027</h1>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <button id="btn-refresh" class="btn-sm" type="button">↻ Actualizar</button>
+        <button id="btn-csv" class="btn-sm" type="button">⬇ Exportar CSV</button>
+      </div>
+    </div>
+
+    <!-- CREAR COMPRADORA EN 5 SEGUNDOS -->
+    <section class="card">
+      <h2 style="font-size:18px;margin-bottom:4px;">+ Nueva compradora (generar sus pases)</h2>
+      <p style="font-size:13.5px;color:var(--muted);margin-bottom:12px;">Cuando alguien te pague, escribe su nombre y elige su ticket. Se generan sus códigos al instante.</p>
+
+      <div class="row-2">
+        <div>
+          <label for="buyer-name">Nombre y apellido de quien compró</label>
+          <input id="buyer-name" type="text" placeholder="Ej.: María Pérez" />
+        </div>
+        <div>
+          <label for="buyer-note">Nota rápida (opcional)</label>
+          <input id="buyer-note" type="text" placeholder="Ej.: Pagó por MercadoPago" />
+        </div>
+      </div>
+
+      <div class="chips" id="ticket-chips">
+        <button type="button" class="chip active" data-ticket="general">Ticket General (2 pases)</button>
+        <button type="button" class="chip" data-ticket="vip">Ticket VIP (3 pases)</button>
+        <button type="button" class="chip" data-ticket="fundadora_general">Fundadora General (2 pases)</button>
+        <button type="button" class="chip" data-ticket="fundadora_vip">Fundadora VIP (3 pases)</button>
+      </div>
+
+      <button id="btn-create" class="btn btn-turq" type="button">Generar invitaciones</button>
+
+      <div id="created-box" class="created-box" style="display:none;">
+        <div style="font-weight:700;color:#fff;margin-bottom:6px;" id="created-title"></div>
+        <p style="font-size:13.5px;color:var(--muted);margin-bottom:10px;" id="created-sub"></p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <a id="created-wa" class="btn btn-wa" href="#" target="_blank" rel="noopener">💬 Enviar su Kit por WhatsApp</a>
+          <button id="created-copy" class="btn btn-sm" style="padding:11px 16px;" type="button">📋 Copiar mensaje para la compradora</button>
+          <a id="created-preview" class="btn btn-sm" style="padding:11px 16px;" href="#" target="_blank" rel="noopener">👁 Ver su Kit</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- METRICAS -->
+    <section class="stats">
+      <div class="stat"><div class="num" id="st-buyers">0</div><div class="lbl">Compradoras</div></div>
+      <div class="stat"><div class="num" id="st-total">0</div><div class="lbl">Pases generados</div></div>
+      <div class="stat"><div class="num" id="st-used">0</div><div class="lbl">Invitados registrados</div></div>
+      <div class="stat"><div class="num" id="st-avail">0</div><div class="lbl">Pases disponibles</div></div>
+    </section>
+
+    <!-- TABS -->
+    <div class="tabs">
+      <button class="tab active" data-tab="guests" type="button">Invitados registrados</button>
+      <button class="tab" data-tab="buyers" type="button">Compradoras</button>
+      <button class="tab" data-tab="codes" type="button">Todos los códigos</button>
+      <button class="tab" data-tab="settings" type="button">Configuración</button>
+    </div>
+
+    <section id="tab-guests" class="card table-scroll"></section>
+    <section id="tab-buyers" class="card table-scroll" style="display:none;"></section>
+    <section id="tab-codes" class="card table-scroll" style="display:none;"></section>
+    <section id="tab-settings" class="card" style="display:none;">
+      <h3 style="margin-bottom:8px;">Configuración de campaña y reutilización</h3>
+      <label for="cfg-group">Enlace del grupo/espacio de bienvenida de Diseña tu Año 2027 (solo participantes, sin Club)</label>
+      <input id="cfg-group" type="url" placeholder="https://chat.whatsapp.com/..." />
+
+      <div class="row-2">
+        <div>
+          <label for="cfg-exp">Fecha límite para canjear invitaciones (ISO)</label>
+          <input id="cfg-exp" type="text" placeholder="2026-12-28T23:59:59-03:00" />
+        </div>
+        <div>
+          <label for="cfg-start">Texto de fecha de inicio</label>
+          <input id="cfg-start" type="text" placeholder="1 de enero de 2027 · 5:00 p.m. (ARG)" />
+        </div>
+      </div>
+
+      <div class="row-2">
+        <div>
+          <label for="cfg-ed-code">Prefijo de edición (ej.: DYA27 o DYA28)</label>
+          <input id="cfg-ed-code" type="text" />
+        </div>
+        <div>
+          <label for="cfg-ed-name">Nombre de edición</label>
+          <input id="cfg-ed-name" type="text" />
+        </div>
+      </div>
+
+      <button id="btn-save-cfg" class="btn btn-turq" style="margin-top:16px;" type="button">Guardar configuración</button>
+      <span id="cfg-msg" style="margin-left:12px;font-size:13.5px;color:var(--turq);"></span>
+    </section>
+  </main>
+
+  <script>
+    let PIN = sessionStorage.getItem("rm_admin_pin") || "";
+    let selectedTicket = "general";
+    let dashData = null;
+
+    function esc(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    async function apiPost(payload) {
+      const res = await fetch("/api/invitations", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...payload, pin: PIN })
+      });
+      const data = await res.json();
+      if (!res.ok || !data.ok) throw new Error(data.error || "Error");
+      return data;
+    }
+
+    function buyerMessage(buyer) {
+      const kitUrl = `${window.location.origin}/regalo?k=${encodeURIComponent(buyer.kitToken)}`;
+      return `¡Hola ${buyer.name}! ✨ Qué alegría tenerte dentro de *Diseña tu Año 2027*.\n\nTienes *${buyer.passesCount} invitaciones especiales* para regalarle esta experiencia a personas que todavía no conocen mi trabajo.\n\nDesde este enlace personal puedes descargar tus tarjetas personalizadas y compartirlas en segundos por WhatsApp:\n👉 ${kitUrl}\n\n*(Recuerda que las invitaciones dan acceso a Diseña tu Año 2027 hasta el 28 de diciembre).*`;
+    }
+
+    function renderTables() {
+      const d = dashData;
+      document.getElementById("ed-title").textContent = d.edition.name || "Diseña tu Año 2027";
+      document.getElementById("st-buyers").textContent = d.stats.totalBuyers;
+      document.getElementById("st-total").textContent = d.stats.totalPasses;
+      document.getElementById("st-used").textContent = d.stats.redeemedPasses;
+      document.getElementById("st-avail").textContent = d.stats.availablePasses;
+
+      // Guests
+      const guests = d.codes.filter((c) => c.status === "CANJEADO");
+      document.getElementById("tab-guests").innerHTML = guests.length ? `
+        <table>
+          <thead><tr><th>Invitada</th><th>WhatsApp / Email</th><th>Invitada por</th><th>Código</th><th>Fecha</th></tr></thead>
+          <tbody>
+            ${guests.map((g) => `
+              <tr>
+                <td><strong>${esc(g.guestName)}</strong></td>
+                <td>${esc(g.guestWhatsapp)}<br><span style="color:var(--muted)">${esc(g.guestEmail)}</span></td>
+                <td>${esc(g.buyerName)}</td>
+                <td><span style="color:var(--turq);font-weight:700;">${esc(g.code)}</span></td>
+                <td style="color:var(--muted)">${g.redeemedAt ? new Date(g.redeemedAt).toLocaleDateString("es-AR") : ""}</td>
+              </tr>`).join("")}
+          </tbody>
+        </table>` : `<p style="color:var(--muted);">Aún no hay invitadas registradas.</p>`;
+
+      // Buyers
+      document.getElementById("tab-buyers").innerHTML = d.buyers.length ? `
+        <table>
+          <thead><tr><th>Compradora</th><th>Ticket</th><th>Uso</th><th>Kit personal</th></tr></thead>
+          <tbody>
+            ${d.buyers.map((b) => {
+              const kitUrl = `${window.location.origin}/regalo?k=${encodeURIComponent(b.kitToken)}`;
+              return `
+                <tr>
+                  <td><strong>${esc(b.name)}</strong>${b.note ? `<br><span style="color:var(--muted);font-size:12px;">${esc(b.note)}</span>` : ""}</td>
+                  <td>${esc(b.ticket)}</td>
+                  <td><strong>${b.usedCount} de ${b.passesCount}</strong> usados</td>
+                  <td>
+                    <a class="btn-sm" href="${kitUrl}" target="_blank" rel="noopener">Abrir Kit</a>
+                    <button class="btn-sm" onclick="copyKit('${esc(b.id)}')">Copiar WhatsApp</button>
+                  </td>
+                </tr>`;
+            }).join("")}
+          </tbody>
+        </table>` : `<p style="color:var(--muted);">Todavía no cargaste compradoras.</p>`;
+
+      // Codes
+      document.getElementById("tab-codes").innerHTML = d.codes.length ? `
+        <table>
+          <thead><tr><th>Código</th><th>Compradora</th><th>Estado</th><th>Invitada</th><th>Acciones</th></tr></thead>
+          <tbody>
+            ${d.codes.map((c) => `
+              <tr>
+                <td><strong>${esc(c.code)}</strong></td>
+                <td>${esc(c.buyerName)}</td>
+                <td><span class="pill ${esc(c.status)}">${esc(c.status)}</span>${c.allowException ? " <span class='pill CANJEADO'>Excepción</span>" : ""}</td>
+                <td>${esc(c.guestName || "—")}</td>
+                <td style="display:flex;gap:6px;flex-wrap:wrap;">
+                  ${c.status === "DISPONIBLE" ? `<button class="btn-sm" onclick="toggleCode('${esc(c.code)}','revoke')">Anular</button>` : `<button class="btn-sm" onclick="toggleCode('${esc(c.code)}','restore')">Reactivar</button>`}
+                  <button class="btn-sm" onclick="toggleCode('${esc(c.code)}','exception')">${c.allowException ? "Quitar exc." : "Excepción"}</button>
+                </td>
+              </tr>`).join("")}
+          </tbody>
+        </table>` : `<p style="color:var(--muted);">Sin códigos generados aún.</p>`;
+
+      // Settings
+      document.getElementById("cfg-group").value = d.edition.welcomeGroupUrl || "";
+      document.getElementById("cfg-exp").value = d.edition.expiresAt || "";
+      document.getElementById("cfg-start").value = d.edition.startLabel || "";
+      document.getElementById("cfg-ed-code").value = d.edition.code || "DYA27";
+      document.getElementById("cfg-ed-name").value = d.edition.name || "Diseña tu Año 2027";
+    }
+
+    async function loadDashboard() {
+      dashData = await apiPost({ action: "admin_dashboard" });
+      document.getElementById("login-view").style.display = "none";
+      document.getElementById("dash-view").style.display = "block";
+      renderTables();
+    }
+
+    window.copyKit = async (buyerId) => {
+      const b = dashData.buyers.find((x) => x.id === buyerId);
+      if (!b) return;
+      await navigator.clipboard.writeText(buyerMessage(b));
+      alert("Mensaje con enlace de invitaciones copiado.");
+    };
+
+    window.toggleCode = async (code, mode) => {
+      if (mode === "restore" && !confirm(`¿Seguro que quieres volver a dejar DISPONIBLE el código ${code}?`)) return;
+      await apiPost({ action: "toggle_code", code, mode });
+      await loadDashboard();
+    };
+
+    document.getElementById("btn-login").addEventListener("click", async () => {
+      PIN = document.getElementById("pin-input").value.trim();
+      const err = document.getElementById("login-err");
+      err.textContent = "";
+      try {
+        await loadDashboard();
+        sessionStorage.setItem("rm_admin_pin", PIN);
+      } catch (e) {
+        err.textContent = e.message;
+      }
+    });
+
+    document.getElementById("btn-refresh").addEventListener("click", loadDashboard);
+
+    document.querySelectorAll("#ticket-chips .chip").forEach((ch) => {
+      ch.addEventListener("click", () => {
+        document.querySelectorAll("#ticket-chips .chip").forEach((x) => x.classList.remove("active"));
+        ch.classList.add("active");
+        selectedTicket = ch.dataset.ticket;
+      });
+    });
+
+    document.getElementById("btn-create").addEventListener("click", async () => {
+      const nameEl = document.getElementById("buyer-name");
+      const noteEl = document.getElementById("buyer-note");
+      const name = nameEl.value.trim();
+      if (!name) return alert("Escribe el nombre de quien compró.");
+      const btn = document.getElementById("btn-create");
+      btn.disabled = true;
+      btn.textContent = "Generando...";
+      try {
+        const res = await apiPost({
+          action: "create_buyer",
+          name,
+          ticket: selectedTicket,
+          note: noteEl.value.trim()
+        });
+        nameEl.value = "";
+        noteEl.value = "";
+        const msg = buyerMessage(res.buyer);
+        const kitUrl = `${window.location.origin}/regalo?k=${encodeURIComponent(res.buyer.kitToken)}`;
+        document.getElementById("created-title").textContent = `✓ Pases listos para ${res.buyer.name} (${res.codes.map((c) => c.code).join(", ")})`;
+        document.getElementById("created-sub").textContent = `Se generaron ${res.buyer.passesCount} invitaciones únicas.`;
+        document.getElementById("created-wa").href = `https://wa.me/?text=${encodeURIComponent(msg)}`;
+        document.getElementById("created-preview").href = kitUrl;
+        document.getElementById("created-copy").onclick = async () => {
+          await navigator.clipboard.writeText(msg);
+          document.getElementById("created-copy").textContent = "✓ Copiado";
+        };
+        document.getElementById("created-box").style.display = "block";
+        await loadDashboard();
+      } catch (e) {
+        alert(e.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Generar invitaciones";
+      }
+    });
+
+    document.querySelectorAll(".tab").forEach((t) => {
+      t.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach((x) => x.classList.remove("active"));
+        t.classList.add("active");
+        ["guests", "buyers", "codes", "settings"].forEach((id) => {
+          document.getElementById(`tab-${id}`).style.display = t.dataset.tab === id ? "block" : "none";
+        });
+      });
+    });
+
+    document.getElementById("btn-save-cfg").addEventListener("click", async () => {
+      const msg = document.getElementById("cfg-msg");
+      msg.textContent = "Guardando...";
+      try {
+        await apiPost({
+          action: "update_settings",
+          welcomeGroupUrl: document.getElementById("cfg-group").value,
+          expiresAt: document.getElementById("cfg-exp").value,
+          startLabel: document.getElementById("cfg-start").value,
+          editionCode: document.getElementById("cfg-ed-code").value,
+          editionName: document.getElementById("cfg-ed-name").value
+        });
+        await loadDashboard();
+        msg.textContent = "✓ Guardado";
+        setTimeout(() => { msg.textContent = ""; }, 2500);
+      } catch (e) {
+        msg.textContent = e.message;
+      }
+    });
+
+    document.getElementById("btn-csv").addEventListener("click", () => {
+      if (!dashData) return;
+      const rows = [["Codigo", "Compradora", "Estado", "Invitada", "Email", "WhatsApp", "Fecha"]];
+      dashData.codes.forEach((c) => {
+        rows.push([c.code, c.buyerName, c.status, c.guestName || "", c.guestEmail || "", c.guestWhatsapp || "", c.redeemedAt || ""]);
+      });
+      const csv = rows.map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `invitaciones-${dashData.edition.code || "DYA27"}.csv`;
+      a.click();
+    });
+
+    if (PIN) {
+      loadDashboard().catch(() => { sessionStorage.removeItem("rm_admin_pin"); PIN = ""; });
+    }
+  </script>
+</body>
+</html>
