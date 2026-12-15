@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tus Invitaciones para Regalar · Diseña tu Año 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Mulish:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: radial-gradient(circle at 20% 0%, #2e0981 0%, #170730 52%, #0e041d 100%);
+      --card: rgba(29, 11, 56, 0.9);
+      --border: rgba(166, 105, 218, 0.3);
+      --text: #f8efff;
+      --muted: #cbb7e8;
+      --turq: #2ad2c5;
+      --gold: #c5a059;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Mulish', -apple-system, BlinkMacSystemFont, sans-serif;
+      padding: 26px 16px 48px;
+      line-height: 1.55;
+    }
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    .header img { width: 48px; margin-bottom: 8px; }
+    .eyebrow {
+      font-family: 'Jost', sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+    }
+    h1 {
+      font-family: 'Jost', sans-serif;
+      font-size: 27px;
+      color: #fff;
+      margin-top: 6px;
+    }
+    .intro {
+      margin: 12px auto 0;
+      max-width: 560px;
+      font-size: 14.5px;
+      color: var(--muted);
+    }
+    .pass-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 22px;
+      margin-bottom: 22px;
+      box-shadow: 0 18px 46px rgba(0,0,0,0.35);
+    }
+    .pass-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .pass-title {
+      font-family: 'Jost', sans-serif;
+      font-size: 19px;
+      font-weight: 700;
+      color: #fff;
+    }
+    .badge {
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-family: 'Jost', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .badge.ok { background: rgba(42, 210, 197, 0.16); color: var(--turq); border: 1px solid rgba(42, 210, 197, 0.45); }
+    .badge.used { background: rgba(197, 160, 89, 0.16); color: var(--gold); border: 1px solid rgba(197, 160, 89, 0.45); }
+    .badge.rev { background: rgba(255, 100, 120, 0.15); color: #ffb3be; border: 1px solid rgba(255, 100, 120, 0.4); }
+    .grid {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 640px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+    .preview-wrap {
+      text-align: center;
+    }
+    canvas {
+      width: 100%;
+      max-width: 240px;
+      border-radius: 14px;
+      border: 1px solid rgba(197, 160, 89, 0.4);
+      box-shadow: 0 10px 28px rgba(0,0,0,0.45);
+      display: block;
+      margin: 0 auto;
+    }
+    label {
+      display: block;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+    input[type="text"] {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 11px;
+      border: 1px solid rgba(166, 105, 218, 0.35);
+      background: rgba(14, 4, 29, 0.72);
+      color: #fff;
+      font-family: inherit;
+      font-size: 14.5px;
+      outline: none;
+    }
+    input[type="text"]:focus { border-color: var(--turq); }
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .btn {
+      padding: 12px 16px;
+      border-radius: 999px;
+      border: none;
+      font-family: 'Jost', sans-serif;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn-primary { background: linear-gradient(135deg, #2ad2c5 0%, #1eb5aa 100%); color: #0e041d; }
+    .btn-wa { background: #25d366; color: #072210; }
+    .btn-ghost { background: rgba(255,255,255,0.06); color: var(--text); border: 1px solid rgba(255,255,255,0.16); }
+    .small-note {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+    .error-box {
+      max-width: 480px;
+      margin: 60px auto;
+      text-align: center;
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 28px;
+      border-radius: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div id="loading" class="container" style="text-align:center;padding-top:60px;color:var(--muted);">
+    Cargando tus invitaciones...
+  </div>
+
+  <div id="error-box" class="error-box" style="display:none;">
+    <h2 style="font-family:'Jost',sans-serif;margin-bottom:8px;">Enlace no encontrado</h2>
+    <p id="error-text" style="color:var(--muted);"></p>
+  </div>
+
+  <main id="app" class="container" style="display:none;">
+    <header class="header">
+      <img src="/logo-loto.png" alt="RealMente" />
+      <div class="eyebrow">Tu Kit para Regalar</div>
+      <h1>Hola <span id="buyer-name"></span>, tienes <span id="passes-count"></span> invitaciones especiales</h1>
+      <p class="intro">
+        Regálaselas a personas especiales que <strong>todavía no conocen el trabajo de Marbelis</strong>.
+        Cada tarjeta incluye un código único de un solo uso para vivir <strong>Diseña tu Año 2027</strong> (válido hasta el 28 de diciembre de 2026).
+      </p>
+    </header>
+
+    <div id="passes-list"></div>
+  </main>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const token = (params.get("k") || params.get("token") || "").trim();
+    let baseImage = null;
+
+    function loadBaseImage() {
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.crossOrigin = "anonymous";
+        img.onload = () => resolve(img);
+        img.onerror = () => resolve(null);
+        img.src = "/tarjeta-base.png";
+      });
+    }
+
+    function drawCard(canvas, buyerName, code, friendName) {
+      const ctx = canvas.getContext("2d");
+      canvas.width = 1080;
+      canvas.height = 1350;
+
+      if (baseImage) {
+        ctx.drawImage(baseImage, 0, 0, 1080, 1350);
+      } else {
+        ctx.fillStyle = "#1d0b38";
+        ctx.fillRect(0, 0, 1080, 1350);
+      }
+
+      // Invitación de:
+      ctx.save();
+      ctx.font = "600 32px 'Jost', Arial, sans-serif";
+      ctx.fillStyle = "#F8EFFF";
+      ctx.textBaseline = "alphabetic";
+      const fromText = friendName ? `${buyerName}  ·  Para: ${friendName}` : buyerName;
+      ctx.fillText(fromText.slice(0, 38), 388, 1129);
+
+      // Código único:
+      ctx.font = "700 35px 'Jost', Arial, sans-serif";
+      ctx.fillStyle = "#2AD2C5";
+      ctx.fillText(code, 388, 1214);
+      ctx.restore();
+    }
+
+    function buildGiftMessage(buyerName, code, friendName) {
+      const origin = window.location.origin;
+      const link = `${origin}/?code=${encodeURIComponent(code)}`;
+      const saludo = friendName ? `Hola ${friendName} ✨ ` : "¡Hola! ✨ ";
+      return `${saludo}Hay experiencias que merecen compartirse.\n\nPor eso quiero regalarte un lugar especial para vivir *Diseña tu Año 2027* con Marbelis Montero.\n\nLa intención es regalárselo a alguien que todavía no conoce su trabajo y que quizás necesita justamente este espacio para comenzar su año con más conciencia, claridad y dirección. Porque a veces, el mejor regalo no es algo que se guarda, sino una experiencia que puede transformar la manera en que vives lo que viene.\n\n👉 Activa tu invitación única de mi parte aquí antes del 28 de diciembre:\n${link}\n\n🔑 Tu código único: ${code}`;
+    }
+
+    async function init() {
+      if (!token) {
+        document.getElementById("loading").style.display = "none";
+        document.getElementById("error-box").style.display = "block";
+        document.getElementById("error-text").textContent = "Falta el identificador de tu kit de invitaciones.";
+        return;
+      }
+
+      const [img, res] = await Promise.all([
+        loadBaseImage(),
+        fetch(`/api/invitations?action=kit&token=${encodeURIComponent(token)}`).then((r) => r.json().then((d) => ({ ok: r.ok, d })))
+      ]);
+      baseImage = img;
+
+      // Ensure webfont is ready before drawing canvas
+      if (document.fonts && document.fonts.ready) {
+        await document.fonts.ready;
+      }
+
+      document.getElementById("loading").style.display = "none";
+
+      if (!res.ok || !res.d.ok) {
+        document.getElementById("error-box").style.display = "block";
+        document.getElementById("error-text").textContent = res.d.error || "No pudimos cargar tus invitaciones.";
+        return;
+      }
+
+      const { buyer, passes } = res.d;
+      document.getElementById("buyer-name").textContent = buyer.name;
+      document.getElementById("passes-count").textContent = passes.length;
+      document.getElementById("app").style.display = "block";
+
+      const list = document.getElementById("passes-list");
+      passes.forEach((pass, idx) => {
+        const card = document.createElement("section");
+        card.className = "pass-card";
+
+        let badgeClass = "ok";
+        let badgeLabel = "Disponible para regalar";
+        if (pass.status === "CANJEADO") {
+          badgeClass = "used";
+          badgeLabel = `Activada por ${pass.guestName || "invitada"}`;
+        } else if (pass.status === "REVOCADO") {
+          badgeClass = "rev";
+          badgeLabel = "No activa";
+        }
+
+        const isAvail = pass.status === "DISPONIBLE";
+        card.innerHTML = `
+          <div class="pass-head">
+            <div class="pass-title">Invitación ${idx + 1} · <span style="color:var(--turq)">${pass.code}</span></div>
+            <span class="badge ${badgeClass}">${badgeLabel}</span>
+          </div>
+          <div class="grid">
+            <div class="preview-wrap">
+              <canvas id="canvas-${idx}"></canvas>
+            </div>
+            <div>
+              ${isAvail ? `
+                <label for="friend-${idx}">¿Para quién es este regalo? (opcional)</label>
+                <input id="friend-${idx}" type="text" placeholder="Ej.: Laura (se escribe en la tarjeta)" />
+                <div class="actions">
+                  <button class="btn btn-primary" type="button" id="dl-${idx}">⬇️ Descargar Tarjeta PNG</button>
+                  <a class="btn btn-wa" id="wa-${idx}" href="#" target="_blank" rel="noopener">💬 Enviar mensaje por WhatsApp</a>
+                  <button class="btn btn-ghost" type="button" id="copy-${idx}">📋 Copiar mensaje + enlace</button>
+                </div>
+                <p class="small-note">Tip: descarga la tarjeta y envíala como imagen junto con el mensaje de WhatsApp.</p>
+              ` : `
+                <p style="color:var(--muted);font-size:14.5px;margin-top:8px;">
+                  ${pass.status === "CANJEADO"
+                    ? `Este pase ya fue activado por <strong>${pass.guestName || "tu invitada"}</strong>. ¡Gracias por expandir Diseña tu Año 2027!`
+                    : "Este código fue desactivado por administración."}
+                </p>
+              `}
+            </div>
+          </div>
+        `;
+        list.appendChild(card);
+
+        const canvas = document.getElementById(`canvas-${idx}`);
+        drawCard(canvas, buyer.name, pass.code, pass.guestName || "");
+
+        if (isAvail) {
+          const friendInput = document.getElementById(`friend-${idx}`);
+          const waBtn = document.getElementById(`wa-${idx}`);
+          const copyBtn = document.getElementById(`copy-${idx}`);
+          const dlBtn = document.getElementById(`dl-${idx}`);
+
+          const refreshLinks = () => {
+            const fn = friendInput.value.trim();
+            drawCard(canvas, buyer.name, pass.code, fn);
+            const msg = buildGiftMessage(buyer.name, pass.code, fn);
+            waBtn.href = `https://wa.me/?text=${encodeURIComponent(msg)}`;
+          };
+          refreshLinks();
+          friendInput.addEventListener("input", refreshLinks);
+
+          dlBtn.addEventListener("click", () => {
+            const link = document.createElement("a");
+            link.download = `Invitacion-${pass.code}.png`;
+            link.href = canvas.toDataURL("image/png");
+            link.click();
+          });
+
+          copyBtn.addEventListener("click", async () => {
+            const msg = buildGiftMessage(buyer.name, pass.code, friendInput.value.trim());
+            await navigator.clipboard.writeText(msg);
+            copyBtn.textContent = "✓ Mensaje copiado";
+            setTimeout(() => { copyBtn.textContent = "📋 Copiar mensaje + enlace"; }, 2200);
+          });
+        }
+      });
+    }
+
+    init();
+  </script>
+</body>
+</html>
