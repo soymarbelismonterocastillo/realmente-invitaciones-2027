@@ -1,6 +1,7 @@
 {
   "version": 2,
   "rewrites": [
+    { "source": "/bienvenida", "destination": "/bienvenida.html" },
     { "source": "/regalo", "destination": "/regalo.html" },
     { "source": "/admin", "destination": "/admin.html" },
     { "source": "/invitacion", "destination": "/index.html" }
