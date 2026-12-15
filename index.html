@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Invitación Especial · Diseña tu Año 2027 | RealMente</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Mulish:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: radial-gradient(circle at 20% 0%, #2e0981 0%, #170730 52%, #0e041d 100%);
+      --card: rgba(29, 11, 56, 0.88);
+      --border: rgba(166, 105, 218, 0.32);
+      --text: #f8efff;
+      --muted: #cbb7e8;
+      --turq: #2ad2c5;
+      --gold: #c5a059;
+      --violet: #4c078c;
+      --err: #ff8a9b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Mulish', -apple-system, BlinkMacSystemFont, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      line-height: 1.55;
+    }
+    .shell {
+      width: 100%;
+      max-width: 520px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 32px 26px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(12px);
+    }
+    .brand {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-bottom: 22px;
+    }
+    .brand img {
+      width: 52px;
+      height: auto;
+      margin-bottom: 10px;
+      filter: drop-shadow(0 4px 14px rgba(42, 210, 197, 0.25));
+    }
+    .eyebrow {
+      font-family: 'Jost', sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    h1 {
+      font-family: 'Jost', sans-serif;
+      font-size: 28px;
+      line-height: 1.2;
+      font-weight: 700;
+      color: #ffffff;
+    }
+    .subtitle {
+      color: var(--muted);
+      font-size: 15px;
+      margin-top: 8px;
+    }
+    .gift-banner {
+      background: linear-gradient(135deg, rgba(76, 7, 140, 0.55), rgba(42, 210, 197, 0.14));
+      border: 1px solid rgba(42, 210, 197, 0.38);
+      border-radius: 16px;
+      padding: 16px 18px;
+      margin-bottom: 22px;
+      text-align: center;
+    }
+    .gift-banner .from {
+      font-family: 'Jost', sans-serif;
+      font-size: 17px;
+      color: #ffffff;
+      font-weight: 600;
+    }
+    .gift-banner .from span { color: var(--turq); }
+    .gift-banner .meta {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+    .code-pill {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(14, 4, 29, 0.65);
+      border: 1px solid rgba(197, 160, 89, 0.45);
+      font-family: 'Jost', sans-serif;
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      font-weight: 600;
+    }
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 6px;
+      margin-top: 14px;
+    }
+    input[type="text"], input[type="email"], input[type="tel"] {
+      width: 100%;
+      padding: 13px 15px;
+      border-radius: 12px;
+      border: 1px solid rgba(166, 105, 218, 0.35);
+      background: rgba(14, 4, 29, 0.68);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 15px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    input:focus {
+      border-color: var(--turq);
+      box-shadow: 0 0 0 3px rgba(42, 210, 197, 0.16);
+    }
+    .check-row {
+      display: flex;
+      gap: 11px;
+      align-items: flex-start;
+      margin-top: 18px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      cursor: pointer;
+    }
+    .check-row input {
+      margin-top: 3px;
+      width: 18px;
+      height: 18px;
+      accent-color: var(--turq);
+      flex-shrink: 0;
+    }
+    .check-row span {
+      font-size: 13.5px;
+      color: var(--text);
+      line-height: 1.45;
+    }
+    .btn {
+      width: 100%;
+      margin-top: 20px;
+      padding: 15px 20px;
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #2ad2c5 0%, #1eb5aa 100%);
+      color: #0e041d;
+      font-family: 'Jost', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.2s;
+      text-decoration: none;
+      display: inline-block;
+      text-align: center;
+    }
+    .btn:hover { transform: translateY(-1px); box-shadow: 0 10px 26px rgba(42, 210, 197, 0.3); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid rgba(197, 160, 89, 0.55);
+      margin-top: 12px;
+    }
+    .btn-outline:hover { box-shadow: 0 8px 22px rgba(197, 160, 89, 0.18); }
+    .msg {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 14px;
+      display: none;
+    }
+    .msg.error {
+      display: block;
+      background: rgba(255, 92, 120, 0.14);
+      border: 1px solid rgba(255, 138, 155, 0.45);
+      color: #ffd5dc;
+    }
+    .msg.info {
+      display: block;
+      background: rgba(42, 210, 197, 0.12);
+      border: 1px solid rgba(42, 210, 197, 0.4);
+      color: #d6fffb;
+    }
+    .hidden { display: none !important; }
+    .success-box {
+      text-align: center;
+    }
+    .success-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      background: rgba(42, 210, 197, 0.16);
+      border: 2px solid var(--turq);
+      font-size: 28px;
+      margin-bottom: 14px;
+      color: var(--turq);
+    }
+    .details-card {
+      text-align: left;
+      margin-top: 18px;
+      padding: 16px 18px;
+      border-radius: 16px;
+      background: rgba(14, 4, 29, 0.6);
+      border: 1px solid rgba(197, 160, 89, 0.35);
+      font-size: 14px;
+    }
+    .details-card p + p { margin-top: 8px; }
+    .footer-note {
+      margin-top: 20px;
+      text-align: center;
+      font-size: 12.5px;
+      color: rgba(203, 183, 232, 0.72);
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <div class="brand">
+      <img src="/logo-loto.png" alt="RealMente · Marbelis Montero" />
+      <div class="eyebrow">Invitación Especial</div>
+      <h1>Diseña tu Año 2027</h1>
+      <p class="subtitle">El método de 5 semanas con Marbelis Montero para empezar tu año con claridad, foco y dirección.</p>
+    </div>
+
+    <!-- PASO 1: INGRESAR CÓDIGO (si llegó sin ?code=) -->
+    <section id="view-code" class="hidden">
+      <label for="input-code">Tu código de invitación</label>
+      <input id="input-code" type="text" placeholder="Ej.: DYA27-MARI-4K9P" autocomplete="off" style="text-transform:uppercase;letter-spacing:0.06em;" />
+      <button id="btn-check" class="btn" type="button">Validar mi invitación</button>
+      <div id="code-error" class="msg"></div>
+    </section>
+
+    <!-- PASO 2: FORMULARIO DE REGISTRO -->
+    <section id="view-form" class="hidden">
+      <div class="gift-banner">
+        <div class="from">Regalo especial de <span id="inviter-name">—</span></div>
+        <div class="meta" id="edition-dates">Inicio: 1 de enero de 2027 · 5:00 p.m. (ARG)</div>
+        <div class="code-pill" id="pill-code">—</div>
+      </div>
+
+      <form id="redeem-form" novalidate>
+        <label for="guest-name">Tu nombre y apellido</label>
+        <input id="guest-name" type="text" placeholder="¿Cómo te llamas?" required />
+
+        <label for="guest-email">Tu correo electrónico</label>
+        <input id="guest-email" type="email" placeholder="nombre@correo.com" required />
+
+        <label for="guest-wa">Tu WhatsApp (con código de país)</label>
+        <input id="guest-wa" type="tel" placeholder="Ej.: +54 9 11 1234 5678" required />
+
+        <label class="check-row">
+          <input id="confirm-first" type="checkbox" />
+          <span>Confirmo que es mi primera vez en <strong>Diseña tu Año</strong> y que todavía no he trabajado en sesiones o programas con Marbelis Montero.</span>
+        </label>
+
+        <button id="btn-redeem" class="btn" type="submit">Activar mi lugar en Diseña tu Año 2027</button>
+        <div id="form-error" class="msg"></div>
+      </form>
+    </section>
+
+    <!-- ESTADO NO DISPONIBLE (USADO / VENCIDO / ANULADO) -->
+    <section id="view-unavailable" class="hidden" style="text-align:center;">
+      <div class="gift-banner" style="border-color:rgba(255,138,155,0.4);background:rgba(255,92,120,0.08);">
+        <div class="from" id="unavail-title">Invitación no disponible</div>
+        <div class="meta" id="unavail-msg" style="margin-top:8px;color:#f8efff;"></div>
+      </div>
+      <a id="unavail-wa" class="btn btn-outline" href="#" target="_blank" rel="noopener">Escribirle a Marbelis por WhatsApp</a>
+    </section>
+
+    <!-- PASO 3: BIENVENIDA CONFIRMADA -->
+    <section id="view-success" class="success-box hidden">
+      <div class="success-badge">✓</div>
+      <h2 style="font-family:'Jost',sans-serif;font-size:24px;color:#fff;">¡Bienvenida, <span id="ok-name"></span>!</h2>
+      <p class="subtitle" style="margin-top:8px;">Tu lugar en <strong>Diseña tu Año 2027</strong> quedó confirmado como regalo especial de <strong id="ok-inviter" style="color:var(--turq);"></strong>.</p>
+
+      <div class="details-card">
+        <p><strong>📅 Primer encuentro en vivo:</strong> <span id="ok-start">1 de enero de 2027 · 5:00 p.m. (ARG)</span></p>
+        <p><strong>✨ Qué incluye tu pase:</strong> Acceso completo a la experiencia Diseña tu Año 2027 durante las 5 semanas.</p>
+        <p><strong>📲 Siguiente paso:</strong> Únete ahora al espacio de bienvenida de participantes para recibir los enlaces y materiales.</p>
+      </div>
+
+      <a id="btn-welcome-link" class="btn" href="#" target="_blank" rel="noopener">Unirme a Diseña tu Año 2027</a>
+    </section>
+
+    <div class="footer-note">Marbelis Montero · RealMente</div>
+  </main>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    let currentCode = (params.get("code") || "").trim().toUpperCase();
+    let waDefault = "5491134035203";
+
+    const viewCode = document.getElementById("view-code");
+    const viewForm = document.getElementById("view-form");
+    const viewUnavail = document.getElementById("view-unavailable");
+    const viewSuccess = document.getElementById("view-success");
+
+    function showOnly(section) {
+      [viewCode, viewForm, viewUnavail, viewSuccess].forEach((el) => el.classList.add("hidden"));
+      section.classList.remove("hidden");
+    }
+
+    function showMsg(el, text, type = "error") {
+      el.textContent = text;
+      el.className = `msg ${type}`;
+    }
+
+    async function validateCode(code) {
+      const clean = (code || "").trim().toUpperCase();
+      if (!clean) {
+        showOnly(viewCode);
+        return;
+      }
+      currentCode = clean;
+      const errBox = document.getElementById("code-error");
+      errBox.className = "msg";
+
+      try {
+        const res = await fetch(`/api/invitations?action=check&code=${encodeURIComponent(clean)}`);
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          if (viewCode.classList.contains("hidden")) {
+            document.getElementById("unavail-title").textContent = "Código no encontrado";
+            document.getElementById("unavail-msg").textContent = data.error || "Verifica el enlace con quien te invitó.";
+            document.getElementById("unavail-wa").href = `https://wa.me/${waDefault}?text=${encodeURIComponent("Hola Marbelis, tengo una consulta sobre una invitación para Diseña tu Año 2027.")}`;
+            showOnly(viewUnavail);
+          } else {
+            showMsg(errBox, data.error || "Código no encontrado.");
+          }
+          return;
+        }
+
+        if (data.edition && data.edition.whatsappMarbelis) {
+          waDefault = data.edition.whatsappMarbelis;
+        }
+
+        if (data.status === "CANJEADO") {
+          document.getElementById("unavail-title").textContent = "Esta invitación ya fue utilizada";
+          document.getElementById("unavail-msg").textContent = "Cada código único permite registrar a una sola persona nueva. Si deseas sumarte a Diseña tu Año 2027, escríbele a Marbelis por WhatsApp.";
+          document.getElementById("unavail-wa").href = `https://wa.me/${waDefault}?text=${encodeURIComponent("Hola Marbelis, quiero sumarme a Diseña tu Año 2027.")}`;
+          showOnly(viewUnavail);
+          return;
+        }
+
+        if (data.status === "REVOCADO") {
+          document.getElementById("unavail-title").textContent = "Invitación no activa";
+          document.getElementById("unavail-msg").textContent = "Este pase fue desactivado. Consulta con quien te lo compartió o escríbele a Marbelis.";
+          document.getElementById("unavail-wa").href = `https://wa.me/${waDefault}?text=${encodeURIComponent("Hola Marbelis, quiero consultar sobre Diseña tu Año 2027.")}`;
+          showOnly(viewUnavail);
+          return;
+        }
+
+        if (data.expired) {
+          document.getElementById("unavail-title").textContent = "Esta invitación venció el 28 de diciembre";
+          document.getElementById("unavail-msg").textContent = "El período para activar pases de regalo ya cerró. Si todavía quieres sumarte antes del inicio, escríbele a Marbelis.";
+          document.getElementById("unavail-wa").href = `https://wa.me/${waDefault}?text=${encodeURIComponent("Hola Marbelis, ¿todavía estoy a tiempo de sumarme a Diseña tu Año 2027?")}`;
+          showOnly(viewUnavail);
+          return;
+        }
+
+        document.getElementById("inviter-name").textContent = data.buyerName;
+        document.getElementById("pill-code").textContent = data.code;
+        if (data.edition && data.edition.startLabel) {
+          document.getElementById("edition-dates").textContent = `Inicio: ${data.edition.startLabel}`;
+        }
+        showOnly(viewForm);
+      } catch (e) {
+        showOnly(viewCode);
+        showMsg(errBox, "No pudimos verificar el código en este momento. Intenta de nuevo.");
+      }
+    }
+
+    document.getElementById("btn-check").addEventListener("click", () => {
+      const val = document.getElementById("input-code").value;
+      validateCode(val);
+    });
+
+    document.getElementById("redeem-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const errBox = document.getElementById("form-error");
+      errBox.className = "msg";
+      const btn = document.getElementById("btn-redeem");
+      btn.disabled = true;
+      btn.textContent = "Activando tu lugar...";
+
+      const payload = {
+        action: "redeem",
+        code: currentCode,
+        guestName: document.getElementById("guest-name").value.trim(),
+        guestEmail: document.getElementById("guest-email").value.trim(),
+        guestWhatsapp: document.getElementById("guest-wa").value.trim(),
+        confirmedFirstTime: document.getElementById("confirm-first").checked
+      };
+
+      try {
+        const res = await fetch("/api/invitations", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          showMsg(errBox, data.error || "No pudimos completar el registro.");
+          btn.disabled = false;
+          btn.textContent = "Activar mi lugar en Diseña tu Año 2027";
+          return;
+        }
+
+        document.getElementById("ok-name").textContent = data.guestName;
+        document.getElementById("ok-inviter").textContent = data.buyerName;
+        if (data.edition && data.edition.startLabel) {
+          document.getElementById("ok-start").textContent = data.edition.startLabel;
+        }
+        const welcomeBtn = document.getElementById("btn-welcome-link");
+        if (data.edition && data.edition.welcomeGroupUrl) {
+          welcomeBtn.href = data.edition.welcomeGroupUrl;
+          welcomeBtn.textContent = "Entrar al grupo de Diseña tu Año 2027";
+        } else {
+          const wa = (data.edition && data.edition.whatsappMarbelis) || waDefault;
+          const msg = `¡Hola Marbelis! Soy ${data.guestName}. Acabo de activar mi invitación de ${data.buyerName} (código ${data.code}) para Diseña tu Año 2027. ¡Quiero sumarme al grupo de participantes!`;
+          welcomeBtn.href = `https://wa.me/${wa}?text=${encodeURIComponent(msg)}`;
+          welcomeBtn.textContent = "Recibir acceso por WhatsApp con Marbelis";
+        }
+        showOnly(viewSuccess);
+      } catch {
+        showMsg(errBox, "Error de conexión. Intenta nuevamente.");
+        btn.disabled = false;
+        btn.textContent = "Activar mi lugar en Diseña tu Año 2027";
+      }
+    });
+
+    validateCode(currentCode);
+  </script>
+</body>
+</html>
