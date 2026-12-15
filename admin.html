@@ -223,9 +223,9 @@
         <div style="font-weight:700;color:#fff;margin-bottom:6px;" id="created-title"></div>
         <p style="font-size:13.5px;color:var(--muted);margin-bottom:10px;" id="created-sub"></p>
         <div style="display:flex;gap:10px;flex-wrap:wrap;">
-          <a id="created-wa" class="btn btn-wa" href="#" target="_blank" rel="noopener">💬 Enviar su Kit por WhatsApp</a>
+          <a id="created-wa" class="btn btn-wa" href="#" target="_blank" rel="noopener">💬 Enviar Bienvenida por WhatsApp</a>
           <button id="created-copy" class="btn btn-sm" style="padding:11px 16px;" type="button">📋 Copiar mensaje para la compradora</button>
-          <a id="created-preview" class="btn btn-sm" style="padding:11px 16px;" href="#" target="_blank" rel="noopener">👁 Ver su Kit</a>
+          <a id="created-preview" class="btn btn-sm" style="padding:11px 16px;" href="#" target="_blank" rel="noopener">👁 Ver Bienvenida</a>
         </div>
       </div>
     </section>
@@ -307,8 +307,8 @@
     }
 
     function buyerMessage(buyer) {
-      const kitUrl = `${window.location.origin}/regalo?k=${encodeURIComponent(buyer.kitToken)}`;
-      return `¡Hola ${buyer.name}! ✨ Qué alegría tenerte dentro de *Diseña tu Año 2027*.\n\nTienes *${buyer.passesCount} invitaciones especiales* para regalarle esta experiencia a personas que todavía no conocen mi trabajo.\n\nDesde este enlace personal puedes descargar tus tarjetas personalizadas y compartirlas en segundos por WhatsApp:\n👉 ${kitUrl}\n\n*(Recuerda que las invitaciones dan acceso a Diseña tu Año 2027 hasta el 28 de diciembre).*`;
+      const welcomeUrl = `${window.location.origin}/bienvenida?k=${encodeURIComponent(buyer.kitToken)}`;
+      return `¡Hola ${buyer.name}! ✨ Qué alegría celebrar que ya tienes tu lugar confirmado en *Diseña tu Año 2027*.\n\nAquí tienes tu enlace personal de bienvenida con tus siguientes pasos:\n1️⃣ Tus *${buyer.passesCount} invitaciones especiales* para regalar a personas nuevas\n2️⃣ Tu *Guía de Inicio y Normas (PDF)*\n3️⃣ El acceso directo al *Grupo de WhatsApp* del programa\n\n👉 Entra aquí para comenzar:\n${welcomeUrl}\n\n*(Recuerda que las invitaciones de regalo son válidas hasta el 28 de diciembre).*`;
     }
 
     function renderTables() {
@@ -342,14 +342,16 @@
           <thead><tr><th>Compradora</th><th>Ticket</th><th>Uso</th><th>Kit personal</th></tr></thead>
           <tbody>
             ${d.buyers.map((b) => {
+              const welcomeUrl = `${window.location.origin}/bienvenida?k=${encodeURIComponent(b.kitToken)}`;
               const kitUrl = `${window.location.origin}/regalo?k=${encodeURIComponent(b.kitToken)}`;
               return `
                 <tr>
                   <td><strong>${esc(b.name)}</strong>${b.note ? `<br><span style="color:var(--muted);font-size:12px;">${esc(b.note)}</span>` : ""}</td>
                   <td>${esc(b.ticket)}</td>
                   <td><strong>${b.usedCount} de ${b.passesCount}</strong> usados</td>
-                  <td>
-                    <a class="btn-sm" href="${kitUrl}" target="_blank" rel="noopener">Abrir Kit</a>
+                  <td style="display:flex;gap:6px;flex-wrap:wrap;">
+                    <a class="btn-sm" href="${welcomeUrl}" target="_blank" rel="noopener">Ver Bienvenida</a>
+                    <a class="btn-sm" href="${kitUrl}" target="_blank" rel="noopener">Ver Regalos</a>
                     <button class="btn-sm" onclick="copyKit('${esc(b.id)}')">Copiar WhatsApp</button>
                   </td>
                 </tr>`;
@@ -444,11 +446,11 @@
         nameEl.value = "";
         noteEl.value = "";
         const msg = buyerMessage(res.buyer);
-        const kitUrl = `${window.location.origin}/regalo?k=${encodeURIComponent(res.buyer.kitToken)}`;
+        const welcomeUrl = `${window.location.origin}/bienvenida?k=${encodeURIComponent(res.buyer.kitToken)}`;
         document.getElementById("created-title").textContent = `✓ Pases listos para ${res.buyer.name} (${res.codes.map((c) => c.code).join(", ")})`;
         document.getElementById("created-sub").textContent = `Se generaron ${res.buyer.passesCount} invitaciones únicas.`;
         document.getElementById("created-wa").href = `https://wa.me/?text=${encodeURIComponent(msg)}`;
-        document.getElementById("created-preview").href = kitUrl;
+        document.getElementById("created-preview").href = welcomeUrl;
         document.getElementById("created-copy").onclick = async () => {
           await navigator.clipboard.writeText(msg);
           document.getElementById("created-copy").textContent = "✓ Copiado";
