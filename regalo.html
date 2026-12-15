@@ -182,8 +182,8 @@
       <div class="eyebrow">Tu Kit para Regalar</div>
       <h1>Hola <span id="buyer-name"></span>, tienes <span id="passes-count"></span> invitaciones especiales</h1>
       <p class="intro">
-        Regálaselas a personas especiales que <strong>todavía no conocen el trabajo de Marbelis</strong>.
-        Cada tarjeta incluye un código único de un solo uso para vivir <strong>Diseña tu Año 2027</strong> (válido hasta el 28 de diciembre de 2026).
+        Cuando das con amor, expandes lo que ya estás construyendo en ti. Regálale uno de estos pases a alguien que sabes que está lista y quiere la oportunidad de cambiar su vida.<br />
+        <span style="display:inline-block;margin-top:6px;font-size:13.5px;opacity:0.9;">Cada tarjeta incluye un código único de un solo uso para una persona nueva que aún no haya trabajado con Marbelis (válido hasta el 28 de diciembre de 2026).</span>
       </p>
     </header>
 
@@ -236,7 +236,7 @@
       const origin = window.location.origin;
       const link = `${origin}/?code=${encodeURIComponent(code)}`;
       const saludo = friendName ? `Hola ${friendName} ✨ ` : "¡Hola! ✨ ";
-      return `${saludo}Hay experiencias que merecen compartirse.\n\nPor eso quiero regalarte un lugar especial para vivir *Diseña tu Año 2027* con Marbelis Montero.\n\nLa intención es regalárselo a alguien que todavía no conoce su trabajo y que quizás necesita justamente este espacio para comenzar su año con más conciencia, claridad y dirección. Porque a veces, el mejor regalo no es algo que se guarda, sino una experiencia que puede transformar la manera en que vives lo que viene.\n\n👉 Activa tu invitación única de mi parte aquí antes del 28 de diciembre:\n${link}\n\n🔑 Tu código único: ${code}`;
+      return `${saludo}Hay regalos que llegan en el momento exacto.\n\nPensé en ti porque sé que estás lista para dar un giro real y quiero regalarte un lugar en *Diseña tu Año 2027* con Marbelis Montero.\n\nEs un pase exclusivo para alguien nuevo que quiera la oportunidad de cambiar su vida de verdad y hacer del 2027 un año completamente distinto.\n\n👉 Activa tu invitación única de mi parte aquí antes del 28 de diciembre:\n${link}\n\n🔑 Tu código único: ${code}`;
     }
 
     async function init() {
