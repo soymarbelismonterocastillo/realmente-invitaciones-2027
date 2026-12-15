@@ -177,12 +177,77 @@
     .btn:hover { transform: translateY(-1px); box-shadow: 0 10px 26px rgba(42, 210, 197, 0.3); }
     .btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
     .btn-outline {
-      background: transparent;
+      background: rgba(197, 160, 89, 0.10);
       color: var(--text);
-      border: 1px solid rgba(197, 160, 89, 0.55);
-      margin-top: 12px;
+      border: 1px solid rgba(197, 160, 89, 0.6);
+      margin-top: 10px;
+      font-size: 14.5px;
+      padding: 13px 18px;
     }
-    .btn-outline:hover { box-shadow: 0 8px 22px rgba(197, 160, 89, 0.18); }
+    .btn-outline:hover { box-shadow: 0 8px 22px rgba(197, 160, 89, 0.22); }
+    .btn-wa {
+      background: #25d366;
+      color: #072210;
+      margin-top: 10px;
+    }
+    .btn-wa:hover { box-shadow: 0 10px 26px rgba(37, 211, 102, 0.35); }
+    .prompt-box {
+      background: rgba(255, 255, 255, 0.04);
+      border-left: 3px solid var(--gold);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      font-size: 13.5px;
+      color: #f3e9ff;
+      line-height: 1.5;
+      text-align: left;
+    }
+    .prompt-box small {
+      display: block;
+      margin-top: 6px;
+      color: var(--turq);
+      font-weight: 600;
+      font-size: 12.5px;
+    }
+    .tz-pill {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(42, 210, 197, 0.14);
+      border: 1px solid rgba(42, 210, 197, 0.5);
+      color: var(--turq);
+      font-family: 'Jost', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tz-panel {
+      margin-top: 10px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(29, 11, 56, 0.85);
+      border: 1px solid rgba(42, 210, 197, 0.3);
+      font-size: 13px;
+      color: var(--text);
+    }
+    .tz-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 4px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .tz-row:last-child { border-bottom: none; }
+    .step-tag {
+      display: block;
+      font-family: 'Jost', sans-serif;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--gold);
+      font-weight: 700;
+      margin-top: 18px;
+    }
     .msg {
       margin-top: 14px;
       padding: 12px 14px;
@@ -241,9 +306,14 @@
   <main class="shell">
     <div class="brand">
       <img src="/logo-loto.png" alt="RealMente · Marbelis Montero" />
-      <div class="eyebrow">Invitación Especial</div>
-      <h1>Diseña tu Año 2027</h1>
-      <p class="subtitle">El método de 5 semanas con Marbelis Montero para empezar tu año con claridad, foco y dirección.</p>
+      <div id="brand-intro">
+        <div class="eyebrow">Alguien pensó en ti</div>
+        <h1>Acabas de recibir una oportunidad que va a cambiar tu vida</h1>
+        <p class="subtitle">
+          Si estás aquí, no es casualidad. Alguien que cree en ti y te valora muchísimo puso este regalo en tus manos porque vio todo tu potencial para cambiar tu vida, dejar de repetir la misma historia y hacer de tu 2027 un año extraordinario.<br /><br />
+          Estás a un paso de vivir la experiencia de transformación <strong style="color:#fff;">Diseña tu Año 2027</strong>: 5 semanas de inmersión con técnicas de PNL, hipnosis, reprogramación y energía para cambiar patrones inconscientes, romper creencias que hoy te frenan y, sobre todo, construir una nueva identidad en ti para que este 2027 sea el mejor año de tu vida, te alinees y logres vivir la vida que quieres.
+        </p>
+      </div>
     </div>
 
     <!-- PASO 1: INGRESAR CÓDIGO (si llegó sin ?code=) -->
@@ -257,9 +327,14 @@
     <!-- PASO 2: FORMULARIO DE REGISTRO -->
     <section id="view-form" class="hidden">
       <div class="gift-banner">
-        <div class="from">Regalo especial de <span id="inviter-name">—</span></div>
+        <div class="from"><span id="inviter-name">—</span> te eligió para regalarte este lugar</div>
         <div class="meta" id="edition-dates">Inicio: 1 de enero de 2027 · 5:00 p.m. (ARG)</div>
         <div class="code-pill" id="pill-code">—</div>
+      </div>
+
+      <div class="prompt-box">
+        La vida está llena de posibilidades y oportunidades, y en este momento una tocó tu puerta. Si decides tomarla, coloca tus datos y activa tu lugar.
+        <small>Esta invitación es personal: si tú no la aprovechas, nadie más podrá usarla.</small>
       </div>
 
       <form id="redeem-form" novalidate>
@@ -274,10 +349,10 @@
 
         <label class="check-row">
           <input id="confirm-first" type="checkbox" />
-          <span>Confirmo que es mi primera vez en <strong>Diseña tu Año</strong> y que todavía no he trabajado en sesiones o programas con Marbelis Montero.</span>
+          <span>Confirmo que es mi primera vez en <strong>Diseña tu Año</strong> y que aún no he participado en programas o sesiones anteriores.</span>
         </label>
 
-        <button id="btn-redeem" class="btn" type="submit">Activar mi lugar en Diseña tu Año 2027</button>
+        <button id="btn-redeem" class="btn" type="submit">ESTOY LISTO/A PARA DISEÑAR MI AÑO 2027</button>
         <div id="form-error" class="msg"></div>
       </form>
     </section>
@@ -294,19 +369,29 @@
     <!-- PASO 3: BIENVENIDA CONFIRMADA -->
     <section id="view-success" class="success-box hidden">
       <div class="success-badge">✓</div>
-      <h2 style="font-family:'Jost',sans-serif;font-size:24px;color:#fff;">¡Bienvenida, <span id="ok-name"></span>!</h2>
-      <p class="subtitle" style="margin-top:8px;">Tu lugar en <strong>Diseña tu Año 2027</strong> quedó confirmado como regalo especial de <strong id="ok-inviter" style="color:var(--turq);"></strong>.</p>
+      <div class="eyebrow">¡Estás adentro!</div>
+      <h2 style="font-family:'Jost',sans-serif;font-size:24px;line-height:1.25;color:#fff;"><span id="ok-name"></span>, acabas de iniciar un viaje sin vuelta atrás.</h2>
+      <p class="subtitle" style="margin-top:12px;">
+        Tómate un segundo para sentir y comprometerte con lo que acabas de hacer. <strong id="ok-inviter" style="color:var(--turq);"></strong> pensó en ti, y lo más importante es que tú acabas de elegirte.<br /><br />
+        Prepárate, porque el <strong style="color:#fff;">1 de enero de 2027 a las 5:00 p.m. (hora Argentina)</strong> empieza una experiencia diseñada para transformar tus pensamientos, soltar de raíz las creencias que te limitaban, despertar tu poder interior y convertir este <strong style="color:#fff;">2027 —Año 11/2—</strong> en el mejor año de tu vida.<br /><br />
+        El lugar ya es tuyo. Solo comprométete a estar ahí con toda la energía y disposición cuando todo comience.
+      </p>
 
       <div class="details-card">
-        <p><strong>📅 Primer encuentro en vivo:</strong> <span id="ok-start">1 de enero de 2027 · 5:00 p.m. (ARG)</span></p>
-        <p><strong>✨ Qué incluye tu pase:</strong> Acceso completo a la experiencia Diseña tu Año 2027 durante las 5 semanas.</p>
-        <p><strong>📲 Siguiente paso:</strong> Únete ahora al espacio de bienvenida de participantes para recibir los enlaces y materiales.</p>
+        <p><strong style="color:var(--gold);">📅 Agenda este momento como sagrado:</strong><br /><span id="ok-start">1 de enero de 2027 · 5:00 p.m. (hora Argentina)</span></p>
+        <button id="btn-tz-toggle" class="tz-pill" type="button">🕒 Mira tu horario aquí</button>
+        <div id="tz-panel" class="tz-panel hidden"></div>
+        <p style="margin-top:12px;color:#e9dbfc;">Sé que puede ser retador por las fiestas de fin de año, pero te invito a que por primera vez comiences el Año Nuevo con la decisión más importante de tu vida: <strong style="color:#fff;">elegirte</strong>. Porque si quieres resultados diferentes, tienes que hacer acciones diferentes.</p>
       </div>
 
-      <a id="btn-welcome-link" class="btn" href="#" target="_blank" rel="noopener">Unirme a Diseña tu Año 2027</a>
+      <span class="step-tag">Paso 1 · Prepárate antes de entrar</span>
+      <a class="btn btn-outline" href="/guia-inicio-2027.pdf" target="_blank" rel="noopener">📄 Descargar Guía de Inicio y Normas (PDF)</a>
+
+      <span class="step-tag">Paso 2 · Súmate a la comunidad del programa</span>
+      <a id="btn-welcome-link" class="btn btn-wa" href="#" target="_blank" rel="noopener">💬 INGRESAR AL GRUPO DE WHATSAPP</a>
     </section>
 
-    <div class="footer-note">Marbelis Montero · RealMente</div>
+    <div class="footer-note">RealMente · Marbelis Montero</div>
   </main>
 
   <script>
@@ -322,7 +407,57 @@
     function showOnly(section) {
       [viewCode, viewForm, viewUnavail, viewSuccess].forEach((el) => el.classList.add("hidden"));
       section.classList.remove("hidden");
+      const intro = document.getElementById("brand-intro");
+      if (intro) {
+        if (section === viewSuccess) intro.classList.add("hidden");
+        else intro.classList.remove("hidden");
+      }
     }
+
+    function buildTimezonePanel() {
+      const panel = document.getElementById("tz-panel");
+      if (!panel) return;
+      const eventDate = new Date("2027-01-01T17:00:00-03:00");
+      const fmt = (tz) => {
+        try {
+          return eventDate.toLocaleTimeString("es-AR", {
+            timeZone: tz,
+            hour: "numeric",
+            minute: "2-digit",
+            hour12: true
+          });
+        } catch {
+          return "—";
+        }
+      };
+      let localTz = "";
+      try { localTz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch {}
+      const zones = [
+        ["🇦🇷 Argentina / 🇨🇱 Chile / 🇺🇾 Uruguay", "America/Argentina/Buenos_Aires"],
+        ["🇻🇪 Venezuela / 🇧🇴 Bolivia / 🇩🇴 Rep. Dom.", "America/Caracas"],
+        ["🇨🇴 Colombia / 🇵🇪 Perú / 🇪🇨 Ecuador / 🇺🇸 Miami", "America/Bogota"],
+        ["🇲🇽 México (CDMX) / 🇨🇷 Costa Rica", "America/Mexico_City"],
+        ["🇪🇸 España (Madrid)", "Europe/Madrid"]
+      ];
+      let html = localTz
+        ? `<div class="tz-row" style="color:var(--turq);font-weight:700;"><span>📍 Tu horario detectado</span><span>${fmt(localTz)}</span></div>`
+        : "";
+      html += zones
+        .map(([label, tz]) => `<div class="tz-row"><span>${label}</span><strong>${fmt(tz)}</strong></div>`)
+        .join("");
+      const calUrl = "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" +
+        encodeURIComponent("Diseña tu Año 2027 · Encuentro 1 (RealMente)") +
+        "&dates=20270101T200000Z/20270101T220000Z&details=" +
+        encodeURIComponent("Primer encuentro en vivo de Diseña tu Año 2027 con Marbelis Montero.");
+      html += `<div style="margin-top:10px;text-align:center;"><a href="${calUrl}" target="_blank" rel="noopener" style="color:var(--gold);font-weight:700;text-decoration:underline;">📅 Agregar a Google Calendar</a></div>`;
+      panel.innerHTML = html;
+    }
+
+    document.getElementById("btn-tz-toggle").addEventListener("click", () => {
+      const panel = document.getElementById("tz-panel");
+      if (!panel.innerHTML) buildTimezonePanel();
+      panel.classList.toggle("hidden");
+    });
 
     function showMsg(el, text, type = "error") {
       el.textContent = text;
@@ -426,34 +561,31 @@
         if (!res.ok || !data.ok) {
           showMsg(errBox, data.error || "No pudimos completar el registro.");
           btn.disabled = false;
-          btn.textContent = "Activar mi lugar en Diseña tu Año 2027";
+          btn.textContent = "ESTOY LISTO/A PARA DISEÑAR MI AÑO 2027";
           return;
         }
 
         document.getElementById("ok-name").textContent = data.guestName;
         document.getElementById("ok-inviter").textContent = data.buyerName;
         if (data.edition && data.edition.startLabel) {
-          document.getElementById("ok-start").textContent = data.edition.startLabel;
+          document.getElementById("ok-start").textContent = `${data.edition.startLabel.replace("(ARG)", "(hora Argentina)")}`;
         }
         const welcomeBtn = document.getElementById("btn-welcome-link");
         if (data.edition && data.edition.welcomeGroupUrl) {
           welcomeBtn.href = data.edition.welcomeGroupUrl;
-          welcomeBtn.textContent = "Entrar al grupo de Diseña tu Año 2027";
+          welcomeBtn.textContent = "💬 INGRESAR AL GRUPO DE WHATSAPP";
           showOnly(viewSuccess);
-          setTimeout(() => {
-            window.location.href = data.edition.welcomeGroupUrl;
-          }, 1500);
         } else {
           const wa = (data.edition && data.edition.whatsappMarbelis) || waDefault;
           const msg = `¡Hola Marbelis! Soy ${data.guestName}. Acabo de activar mi invitación de ${data.buyerName} (código ${data.code}) para Diseña tu Año 2027. ¡Quiero sumarme al grupo de participantes!`;
           welcomeBtn.href = `https://wa.me/${wa}?text=${encodeURIComponent(msg)}`;
-          welcomeBtn.textContent = "Recibir acceso por WhatsApp con Marbelis";
+          welcomeBtn.textContent = "💬 RECIBIR ACCESO POR WHATSAPP";
           showOnly(viewSuccess);
         }
       } catch {
         showMsg(errBox, "Error de conexión. Intenta nuevamente.");
         btn.disabled = false;
-        btn.textContent = "Activar mi lugar en Diseña tu Año 2027";
+        btn.textContent = "ESTOY LISTO/A PARA DISEÑAR MI AÑO 2027";
       }
     });
 
