@@ -201,7 +201,9 @@ module.exports = async function handler(req, res) {
             code: db.edition.code,
             name: db.edition.name,
             startLabel: db.edition.startLabel,
-            expiresAt: db.edition.expiresAt
+            expiresAt: db.edition.expiresAt,
+            welcomeGroupUrl: db.edition.welcomeGroupUrl || "",
+            whatsappMarbelis: db.edition.whatsappMarbelis || "5491134035203"
           }
         });
       }
