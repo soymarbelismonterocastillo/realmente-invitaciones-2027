@@ -178,6 +178,9 @@
 
   <main id="app" class="container" style="display:none;">
     <header class="header">
+      <div style="margin-bottom:14px;">
+        <a id="back-welcome-top" class="btn btn-ghost" style="padding:8px 16px;font-size:13px;" href="/bienvenida">← Volver a mi Bienvenida (PDF y Grupo)</a>
+      </div>
       <img src="/logo-loto.png" alt="RealMente" />
       <div class="eyebrow">Tu Kit para Regalar</div>
       <h1>Hola <span id="buyer-name"></span>, tienes <span id="passes-count"></span> invitaciones especiales</h1>
@@ -188,6 +191,16 @@
     </header>
 
     <div id="passes-list"></div>
+
+    <section class="pass-card" style="text-align:center;">
+      <div class="eyebrow" style="margin-bottom:6px;">Siguientes pasos de tu proceso</div>
+      <p style="font-size:14px;color:var(--muted);margin-bottom:14px;">Cuando termines de entregar tus regalos, continúa con tu preparación antes del 1 de enero:</p>
+      <div class="actions">
+        <a class="btn btn-ghost" href="/guia-inicio-2027.pdf" target="_blank" rel="noopener">📄 Paso 2 · Descargar Guía de Inicio y Normas (PDF)</a>
+        <a id="btn-group-bottom" class="btn btn-wa" href="#" target="_blank" rel="noopener">💬 Paso 3 · INGRESAR AL GRUPO DE WHATSAPP</a>
+        <a id="back-welcome-bottom" class="btn btn-ghost" href="/bienvenida">← Volver a mi Bienvenida completa</a>
+      </div>
+    </section>
   </main>
 
   <script>
@@ -266,9 +279,19 @@
         return;
       }
 
-      const { buyer, passes } = res.d;
+      const { buyer, passes, edition } = res.d;
       document.getElementById("buyer-name").textContent = buyer.name;
       document.getElementById("passes-count").textContent = passes.length;
+      const welcomeHref = `/bienvenida?k=${encodeURIComponent(token)}`;
+      document.getElementById("back-welcome-top").href = welcomeHref;
+      document.getElementById("back-welcome-bottom").href = welcomeHref;
+      const groupBottom = document.getElementById("btn-group-bottom");
+      if (edition && edition.welcomeGroupUrl) {
+        groupBottom.href = edition.welcomeGroupUrl;
+      } else {
+        const wa = (edition && edition.whatsappMarbelis) || "5491134035203";
+        groupBottom.href = `https://wa.me/${wa}?text=${encodeURIComponent(`¡Hola Marbelis! Soy ${buyer.name}. Ya tengo mi lugar en Diseña tu Año 2027 y quiero sumarme al grupo de participantes.`)}`;
+      }
       document.getElementById("app").style.display = "block";
 
       const list = document.getElementById("passes-list");
