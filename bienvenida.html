@@ -222,9 +222,9 @@
 
       <!-- PASO 1: ENTREGAR REGALOS -->
       <div id="step-gifts" class="step-box">
-        <span class="step-tag">Paso 1 · Comparte abundancia (<span id="gifts-label">Tienes 2 regalos</span>)</span>
-        <p id="gifts-desc" class="step-desc">Envía tus invitaciones exclusivas a personas nuevas que sepas que están listas para cambiar su vida (válidas hasta el 28 de diciembre).</p>
-        <a id="btn-gifts-link" class="btn" href="/regalo" target="_blank" rel="noopener">🎁 Entrar a entregar mis regalos</a>
+        <span class="step-tag">Paso 1 · Comparte abundancia (<span id="gifts-label">Tienes 1 regalo</span>)</span>
+        <p id="gifts-desc" class="step-desc">Envía tu invitación exclusiva a una persona nueva que sepas que está lista para cambiar su vida (válida hasta el 28 de diciembre).</p>
+        <a id="btn-gifts-link" class="btn" href="/regalo" target="_blank" rel="noopener">🎁 Entrar a entregar mi regalo</a>
       </div>
 
       <!-- PASO 2: PDF GUIA DE INICIO Y NORMAS -->
@@ -237,7 +237,7 @@
       <!-- PASO 3: GRUPO DE WHATSAPP -->
       <div class="step-box">
         <span class="step-tag">Paso 3 · Súmate a la comunidad del programa</span>
-        <p class="step-desc">Cuando hayas enviado tus regalos y descargado tu guía, ingresa al grupo exclusivo.</p>
+        <p id="step-group-desc" class="step-desc">Cuando hayas enviado tus regalos y descargado tu guía, ingresa al grupo exclusivo.</p>
         <a id="btn-welcome-link" class="btn btn-wa" href="#" target="_blank" rel="noopener">💬 INGRESAR AL GRUPO DE WHATSAPP</a>
       </div>
     </section>
@@ -336,14 +336,25 @@
 
         document.getElementById("buyer-greeting").textContent = `${buyer.name}, acabas`;
 
-        const availCount = passes.filter((p) => p.status === "DISPONIBLE").length;
         const totalCount = passes.length;
+        const isSingle = totalCount === 1;
+        const availCount = passes.filter((p) => p.status === "DISPONIBLE").length;
         if (availCount > 0) {
           document.getElementById("gifts-label").textContent = `Tienes ${availCount} ${availCount === 1 ? "regalo disponible" : "regalos disponibles"}`;
+          if (isSingle) {
+            document.getElementById("gifts-desc").textContent = "Envía tu invitación exclusiva a una persona nueva que sepas que está lista para cambiar su vida (válida hasta el 28 de diciembre).";
+            giftsBtn.textContent = "🎁 Entrar a entregar mi regalo";
+            document.getElementById("step-group-desc").textContent = "Cuando hayas enviado tu regalo y descargado tu guía, ingresa al grupo exclusivo.";
+          } else {
+            document.getElementById("gifts-desc").textContent = "Envía tus invitaciones exclusivas a personas nuevas que sepas que están listas para cambiar su vida (válidas hasta el 28 de diciembre).";
+            giftsBtn.textContent = "🎁 Entrar a entregar mis regalos";
+          }
         } else {
-          document.getElementById("gifts-label").textContent = `Tus ${totalCount} regalos ya están entregados`;
-          document.getElementById("gifts-desc").textContent = "Puedes entrar en cualquier momento a ver quiénes activaron tus invitaciones.";
-          giftsBtn.textContent = "🎁 Ver el estado de mis regalos";
+          document.getElementById("gifts-label").textContent = isSingle ? "Tu regalo ya está entregado" : `Tus ${totalCount} regalos ya están entregados`;
+          document.getElementById("gifts-desc").textContent = isSingle
+            ? "Puedes entrar en cualquier momento a ver quién activó tu invitación."
+            : "Puedes entrar en cualquier momento a ver quiénes activaron tus invitaciones.";
+          giftsBtn.textContent = isSingle ? "🎁 Ver el estado de mi regalo" : "🎁 Ver el estado de mis regalos";
         }
 
         giftsBtn.href = `/regalo?k=${encodeURIComponent(token)}`;
