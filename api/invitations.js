@@ -132,6 +132,27 @@ function checkPin(pin) {
   return String(pin || "").trim() === String(ADMIN_PIN).trim();
 }
 
+function createUniqueCode(db, edCode, prefix, buyerId, buyerName, now) {
+  const existingSet = new Set(db.codes.map((c) => c.code));
+  let code = "";
+  do {
+    code = `${edCode}-${prefix}-${randomCodePart(4)}`;
+  } while (existingSet.has(code));
+  return {
+    code,
+    buyerId,
+    buyerName,
+    status: "DISPONIBLE",
+    allowException: false,
+    guestName: null,
+    guestEmail: null,
+    guestWhatsapp: null,
+    confirmedFirstTime: false,
+    redeemedAt: null,
+    createdAt: now
+  };
+}
+
 module.exports = async function handler(req, res) {
   try {
     const urlObj = new URL(req.url, `https://${req.headers.host || "localhost"}`);
@@ -398,27 +419,9 @@ module.exports = async function handler(req, res) {
           };
           db.buyers.push(buyer);
 
-          const existingSet = new Set(db.codes.map((c) => c.code));
           const createdCodes = [];
           for (let i = 0; i < passesCount; i++) {
-            let code = "";
-            do {
-              code = `${edCode}-${prefix}-${randomCodePart(4)}`;
-            } while (existingSet.has(code));
-            existingSet.add(code);
-            const codeObj = {
-              code,
-              buyerId,
-              buyerName: name,
-              status: "DISPONIBLE",
-              allowException: false,
-              guestName: null,
-              guestEmail: null,
-              guestWhatsapp: null,
-              confirmedFirstTime: false,
-              redeemedAt: null,
-              createdAt: now
-            };
+            const codeObj = createUniqueCode(db, edCode, prefix, buyerId, name, now);
             db.codes.push(codeObj);
             createdCodes.push(codeObj);
           }
@@ -435,6 +438,38 @@ module.exports = async function handler(req, res) {
             }
           };
         }, `feat: add buyer ${name} (${passesCount} passes)`);
+
+        return sendJson(res, result.status, result.body);
+      }
+
+      if (action === "upgrade_buyer") {
+        const buyerId = String(body.buyerId || "").trim();
+        if (!buyerId) {
+          return sendJson(res, 400, { ok: false, error: "Compradora requerida." });
+        }
+
+        const result = await mutateDb((db) => {
+          const buyer = db.buyers.find((b) => b.id === buyerId);
+          if (!buyer) {
+            return { abort: true, response: { status: 404, body: { ok: false, error: "Compradora no encontrada." } } };
+          }
+          if (buyer.ticket === "vip" || buyer.ticket === "fundadora_vip") {
+            return { abort: true, response: { status: 409, body: { ok: false, error: "Esta compradora ya tiene Ticket VIP." } } };
+          }
+
+          buyer.ticket = buyer.ticket === "fundadora_general" ? "fundadora_vip" : "vip";
+          const now = new Date().toISOString();
+          const prefix = normalizePrefix(buyer.name);
+          const edCode = (db.edition.code || "DYA27").toUpperCase();
+          const newCode = createUniqueCode(db, edCode, prefix, buyer.id, buyer.name, now);
+          db.codes.push(newCode);
+          buyer.passesCount = db.codes.filter((c) => c.buyerId === buyer.id).length;
+
+          return {
+            abort: false,
+            response: { status: 200, body: { ok: true, buyer, newCode } }
+          };
+        }, `feat: upgrade buyer ${buyerId} to VIP`);
 
         return sendJson(res, result.status, result.body);
       }
