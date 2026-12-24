@@ -367,7 +367,7 @@
                   <td style="display:flex;gap:6px;flex-wrap:wrap;">
                     <a class="btn-sm" href="${welcomeUrl}" target="_blank" rel="noopener">Ver Bienvenida</a>
                     <a class="btn-sm" href="${kitUrl}" target="_blank" rel="noopener">Ver Regalos</a>
-                    <button class="btn-sm" onclick="copyKit('${esc(b.id)}')">Copiar WhatsApp</button>
+                    <button class="btn-sm" onclick="copyKit('${esc(b.id)}', this)">Copiar WhatsApp</button>
                     ${isGeneral ? `<button class="btn-sm" onclick="upgradeBuyer('${esc(b.id)}')">⬆️ Subir a VIP (+1 pase)</button>` : ""}
                   </td>
                 </tr>`;
@@ -409,11 +409,36 @@
       renderTables();
     }
 
-    window.copyKit = async (buyerId) => {
+    async function copyTextSafe(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        try {
+          await navigator.clipboard.writeText(text);
+          return true;
+        } catch {}
+      }
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      let ok = false;
+      try { ok = document.execCommand("copy"); } catch {}
+      document.body.removeChild(ta);
+      return ok;
+    }
+
+    window.copyKit = async (buyerId, btnEl) => {
       const b = dashData.buyers.find((x) => x.id === buyerId);
       if (!b) return;
-      await navigator.clipboard.writeText(buyerMessage(b));
-      alert("Mensaje con enlace de invitaciones copiado.");
+      await copyTextSafe(buyerMessage(b));
+      if (btnEl) {
+        const orig = btnEl.textContent;
+        btnEl.textContent = `✓ Copiado (${b.name})`;
+        setTimeout(() => { btnEl.textContent = orig; }, 2200);
+      } else {
+        alert(`Mensaje con enlace de ${b.name} copiado.`);
+      }
     };
 
     window.toggleCode = async (code, mode) => {
@@ -462,6 +487,10 @@
       const name = nameEl.value.trim();
       if (!name) return alert("Escribe el nombre de quien compró.");
       const btn = document.getElementById("btn-create");
+      const createdBox = document.getElementById("created-box");
+      const copyBtn = document.getElementById("created-copy");
+      createdBox.style.display = "none";
+      copyBtn.textContent = "📋 Copiar mensaje para la compradora";
       btn.disabled = true;
       btn.textContent = "Generando...";
       try {
@@ -480,11 +509,12 @@
         document.getElementById("created-sub").textContent = isSingle ? "Se generó 1 invitación única." : `Se generaron ${res.buyer.passesCount} invitaciones únicas.`;
         document.getElementById("created-wa").href = `https://wa.me/?text=${encodeURIComponent(msg)}`;
         document.getElementById("created-preview").href = welcomeUrl;
-        document.getElementById("created-copy").onclick = async () => {
-          await navigator.clipboard.writeText(msg);
-          document.getElementById("created-copy").textContent = "✓ Copiado";
+        copyBtn.onclick = async () => {
+          await copyTextSafe(msg);
+          copyBtn.textContent = `✓ Copiado (${res.buyer.name})`;
+          setTimeout(() => { copyBtn.textContent = "📋 Copiar mensaje para la compradora"; }, 2400);
         };
-        document.getElementById("created-box").style.display = "block";
+        createdBox.style.display = "block";
         await loadDashboard();
       } catch (e) {
         alert(e.message);
