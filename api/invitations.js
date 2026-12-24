@@ -378,7 +378,7 @@ module.exports = async function handler(req, res) {
           return sendJson(res, 400, { ok: false, error: "Escribe el nombre de quien compró." });
         }
         const isVip = ticket === "vip" || ticket === "fundadora_vip";
-        const passesCount = isVip ? 3 : 2;
+        const passesCount = isVip ? 2 : 1;
 
         const result = await mutateDb((db) => {
           const buyerId = "B-" + randomCodePart(6);
