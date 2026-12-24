@@ -286,6 +286,13 @@
     let selectedTicket = "general";
     let dashData = null;
 
+    const TICKET_LABELS = {
+      general: "Ticket General",
+      vip: "Ticket VIP",
+      fundadora_general: "Fundadora General",
+      fundadora_vip: "Fundadora VIP"
+    };
+
     function esc(str) {
       return String(str || "")
         .replace(/&/g, "&amp;")
@@ -351,15 +358,17 @@
             ${d.buyers.map((b) => {
               const welcomeUrl = `${window.location.origin}/bienvenida?k=${encodeURIComponent(b.kitToken)}`;
               const kitUrl = `${window.location.origin}/regalo?k=${encodeURIComponent(b.kitToken)}`;
+              const isGeneral = b.ticket === "general" || b.ticket === "fundadora_general";
               return `
                 <tr>
                   <td><strong>${esc(b.name)}</strong>${b.note ? `<br><span style="color:var(--muted);font-size:12px;">${esc(b.note)}</span>` : ""}</td>
-                  <td>${esc(b.ticket)}</td>
+                  <td>${esc(TICKET_LABELS[b.ticket] || b.ticket)}</td>
                   <td><strong>${b.usedCount} de ${b.passesCount}</strong> usados</td>
                   <td style="display:flex;gap:6px;flex-wrap:wrap;">
                     <a class="btn-sm" href="${welcomeUrl}" target="_blank" rel="noopener">Ver Bienvenida</a>
                     <a class="btn-sm" href="${kitUrl}" target="_blank" rel="noopener">Ver Regalos</a>
                     <button class="btn-sm" onclick="copyKit('${esc(b.id)}')">Copiar WhatsApp</button>
+                    ${isGeneral ? `<button class="btn-sm" onclick="upgradeBuyer('${esc(b.id)}')">⬆️ Subir a VIP (+1 pase)</button>` : ""}
                   </td>
                 </tr>`;
             }).join("")}
@@ -411,6 +420,18 @@
       if (mode === "restore" && !confirm(`¿Seguro que quieres volver a dejar DISPONIBLE el código ${code}?`)) return;
       await apiPost({ action: "toggle_code", code, mode });
       await loadDashboard();
+    };
+
+    window.upgradeBuyer = async (buyerId) => {
+      const b = dashData && dashData.buyers.find((x) => x.id === buyerId);
+      const buyerName = (b && b.name) || "esta compradora";
+      if (!confirm(`¿Subir a ${buyerName} a VIP y agregarle 1 pase más en su mismo enlace?`)) return;
+      try {
+        await apiPost({ action: "upgrade_buyer", buyerId });
+        await loadDashboard();
+      } catch (e) {
+        alert(e.message);
+      }
     };
 
     document.getElementById("btn-login").addEventListener("click", async () => {
