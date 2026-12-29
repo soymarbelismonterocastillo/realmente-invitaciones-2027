@@ -215,9 +215,19 @@
         <button type="button" class="chip" data-ticket="vip">Ticket VIP (2 pases)</button>
         <button type="button" class="chip" data-ticket="fundadora_general">Fundadora General (1 pase)</button>
         <button type="button" class="chip" data-ticket="fundadora_vip">Fundadora VIP (2 pases)</button>
+        <button type="button" class="chip" data-ticket="solo_acceso">Solo acceso (sin invitados)</button>
       </div>
 
       <button id="btn-create" class="btn btn-turq" type="button">Generar invitaciones</button>
+
+      <div style="margin-top:14px;padding-top:12px;border-top:1px dashed rgba(166,105,218,0.28);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+        <span style="font-size:13px;color:var(--muted);">Enlace general sin pases de invitado (solo PDF + Grupo WhatsApp): <strong style="color:var(--turq);">/acceso</strong></span>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button id="btn-copy-direct" class="btn-sm" type="button">📋 Copiar enlace /acceso</button>
+          <button id="btn-copy-direct-msg" class="btn-sm" type="button">💬 Copiar mensaje WhatsApp</button>
+          <a class="btn-sm" href="/acceso" target="_blank" rel="noopener">👁 Ver /acceso</a>
+        </div>
+      </div>
 
       <div id="created-box" class="created-box" style="display:none;">
         <div style="font-weight:700;color:#fff;margin-bottom:6px;" id="created-title"></div>
@@ -290,7 +300,8 @@
       general: "Ticket General",
       vip: "Ticket VIP",
       fundadora_general: "Fundadora General",
-      fundadora_vip: "Fundadora VIP"
+      fundadora_vip: "Fundadora VIP",
+      solo_acceso: "Solo acceso (sin invitados)"
     };
 
     function esc(str) {
@@ -322,6 +333,9 @@
 
     function buyerMessage(buyer) {
       const welcomeUrl = `${window.location.origin}/bienvenida?k=${encodeURIComponent(buyer.kitToken)}`;
+      if (Number(buyer.passesCount) === 0) {
+        return `¡Hola ${buyer.name}! ✨ Qué alegría celebrar que ya tienes tu lugar confirmado en *Diseña tu Año 2027*.\n\nAquí tienes tu enlace personal de bienvenida con tus siguientes pasos:\n1️⃣ Tu *Guía de Inicio y Normas (PDF)*\n2️⃣ El acceso directo al *Grupo de WhatsApp* del programa\n\n👉 Entra aquí para comenzar:\n${welcomeUrl}`;
+      }
       const isSingle = Number(buyer.passesCount) === 1;
       const limitLabel = formatLimitDate(dashData && dashData.edition && dashData.edition.expiresAt);
       const giftLine = isSingle
@@ -367,14 +381,15 @@
               const welcomeUrl = `${window.location.origin}/bienvenida?k=${encodeURIComponent(b.kitToken)}`;
               const kitUrl = `${window.location.origin}/regalo?k=${encodeURIComponent(b.kitToken)}`;
               const isGeneral = b.ticket === "general" || b.ticket === "fundadora_general";
+              const hasPasses = Number(b.passesCount) > 0;
               return `
                 <tr>
                   <td><strong>${esc(b.name)}</strong>${b.note ? `<br><span style="color:var(--muted);font-size:12px;">${esc(b.note)}</span>` : ""}</td>
                   <td>${esc(TICKET_LABELS[b.ticket] || b.ticket)}</td>
-                  <td><strong>${b.usedCount} de ${b.passesCount}</strong> usados</td>
+                  <td>${hasPasses ? `<strong>${b.usedCount} de ${b.passesCount}</strong> usados` : `<span style="color:var(--muted);">Sin invitados</span>`}</td>
                   <td style="display:flex;gap:6px;flex-wrap:wrap;">
                     <a class="btn-sm" href="${welcomeUrl}" target="_blank" rel="noopener">Ver Bienvenida</a>
-                    <a class="btn-sm" href="${kitUrl}" target="_blank" rel="noopener">Ver Regalos</a>
+                    ${hasPasses ? `<a class="btn-sm" href="${kitUrl}" target="_blank" rel="noopener">Ver Regalos</a>` : ""}
                     <button class="btn-sm" onclick="copyKit('${esc(b.id)}', this)">Copiar WhatsApp</button>
                     ${isGeneral ? `<button class="btn-sm" onclick="upgradeBuyer('${esc(b.id)}')">⬆️ Subir a VIP (+1 pase)</button>` : ""}
                   </td>
@@ -512,9 +527,15 @@
         noteEl.value = "";
         const msg = buyerMessage(res.buyer);
         const welcomeUrl = `${window.location.origin}/bienvenida?k=${encodeURIComponent(res.buyer.kitToken)}`;
-        const isSingle = Number(res.buyer.passesCount) === 1;
-        document.getElementById("created-title").textContent = `✓ ${isSingle ? "Pase listo" : "Pases listos"} para ${res.buyer.name} (${res.codes.map((c) => c.code).join(", ")})`;
-        document.getElementById("created-sub").textContent = isSingle ? "Se generó 1 invitación única." : `Se generaron ${res.buyer.passesCount} invitaciones únicas.`;
+        const count = Number(res.buyer.passesCount);
+        const isSingle = count === 1;
+        if (count === 0) {
+          document.getElementById("created-title").textContent = `✓ Acceso listo para ${res.buyer.name}`;
+          document.getElementById("created-sub").textContent = "Enlace personal generado solo con Guía PDF y Grupo de WhatsApp (sin pases de invitado).";
+        } else {
+          document.getElementById("created-title").textContent = `✓ ${isSingle ? "Pase listo" : "Pases listos"} para ${res.buyer.name} (${res.codes.map((c) => c.code).join(", ")})`;
+          document.getElementById("created-sub").textContent = isSingle ? "Se generó 1 invitación única." : `Se generaron ${res.buyer.passesCount} invitaciones únicas.`;
+        }
         document.getElementById("created-wa").href = `https://wa.me/?text=${encodeURIComponent(msg)}`;
         document.getElementById("created-preview").href = welcomeUrl;
         copyBtn.onclick = async () => {
@@ -574,6 +595,23 @@
       a.href = URL.createObjectURL(blob);
       a.download = `invitaciones-${dashData.edition.code || "DYA27"}.csv`;
       a.click();
+    });
+
+    document.getElementById("btn-copy-direct").addEventListener("click", async (e) => {
+      const url = `${window.location.origin}/acceso`;
+      await copyTextSafe(url);
+      const btn = e.currentTarget;
+      btn.textContent = "✓ Enlace copiado";
+      setTimeout(() => { btn.textContent = "📋 Copiar enlace /acceso"; }, 2200);
+    });
+
+    document.getElementById("btn-copy-direct-msg").addEventListener("click", async (e) => {
+      const url = `${window.location.origin}/acceso`;
+      const msg = `¡Hola! ✨ Qué alegría celebrar que ya tienes tu lugar confirmado en *Diseña tu Año 2027*.\n\nAquí tienes tu enlace de bienvenida con tus siguientes pasos:\n1️⃣ Tu *Guía de Inicio y Normas (PDF)*\n2️⃣ El acceso directo al *Grupo de WhatsApp* del programa\n\n👉 Entra aquí para comenzar:\n${url}`;
+      await copyTextSafe(msg);
+      const btn = e.currentTarget;
+      btn.textContent = "✓ Mensaje copiado";
+      setTimeout(() => { btn.textContent = "💬 Copiar mensaje WhatsApp"; }, 2200);
     });
 
     if (PIN) {
