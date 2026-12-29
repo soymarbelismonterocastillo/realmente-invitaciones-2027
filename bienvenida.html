@@ -223,7 +223,7 @@
       <!-- PASO 1: ENTREGAR REGALOS -->
       <div id="step-gifts" class="step-box">
         <span class="step-tag">Paso 1 · Comparte abundancia (<span id="gifts-label">Tienes 1 regalo</span>)</span>
-        <p id="gifts-desc" class="step-desc">Envía tu invitación exclusiva a una persona nueva que sepas que está lista para cambiar su vida (válida hasta el 28 de diciembre).</p>
+        <p id="gifts-desc" class="step-desc">Envía tu invitación exclusiva a una persona nueva que sepas que está lista para cambiar su vida (válida hasta el 31 de diciembre).</p>
         <a id="btn-gifts-link" class="btn" href="/regalo" target="_blank" rel="noopener">🎁 Entrar a entregar mi regalo</a>
       </div>
 
@@ -295,6 +295,13 @@
       panel.classList.toggle("hidden");
     });
 
+    function formatLimitDate(iso) {
+      const m = String(iso || "").match(/^(\d{4})-(\d{2})-(\d{2})/);
+      if (!m) return "31 de diciembre";
+      const months = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+      return `${parseInt(m[3], 10)} de ${months[parseInt(m[2], 10) - 1] || "diciembre"}`;
+    }
+
     async function init() {
       const loadingEl = document.getElementById("loading");
       const welcomeEl = document.getElementById("welcome-view");
@@ -336,17 +343,18 @@
 
         document.getElementById("buyer-greeting").textContent = `${buyer.name}, acabas`;
 
+        const limitLabel = formatLimitDate(edition && edition.expiresAt);
         const totalCount = passes.length;
         const isSingle = totalCount === 1;
         const availCount = passes.filter((p) => p.status === "DISPONIBLE").length;
         if (availCount > 0) {
           document.getElementById("gifts-label").textContent = `Tienes ${availCount} ${availCount === 1 ? "regalo disponible" : "regalos disponibles"}`;
           if (isSingle) {
-            document.getElementById("gifts-desc").textContent = "Envía tu invitación exclusiva a una persona nueva que sepas que está lista para cambiar su vida (válida hasta el 28 de diciembre).";
+            document.getElementById("gifts-desc").textContent = `Envía tu invitación exclusiva a una persona nueva que sepas que está lista para cambiar su vida (válida hasta el ${limitLabel}).`;
             giftsBtn.textContent = "🎁 Entrar a entregar mi regalo";
             document.getElementById("step-group-desc").textContent = "Cuando hayas enviado tu regalo y descargado tu guía, ingresa al grupo exclusivo.";
           } else {
-            document.getElementById("gifts-desc").textContent = "Envía tus invitaciones exclusivas a personas nuevas que sepas que están listas para cambiar su vida (válidas hasta el 28 de diciembre).";
+            document.getElementById("gifts-desc").textContent = `Envía tus invitaciones exclusivas a personas nuevas que sepas que están listas para cambiar su vida (válidas hasta el ${limitLabel}).`;
             giftsBtn.textContent = "🎁 Entrar a entregar mis regalos";
           }
         } else {
