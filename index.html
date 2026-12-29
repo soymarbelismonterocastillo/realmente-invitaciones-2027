@@ -464,6 +464,13 @@
       el.className = `msg ${type}`;
     }
 
+    function formatLimitDate(iso) {
+      const m = String(iso || "").match(/^(\d{4})-(\d{2})-(\d{2})/);
+      if (!m) return "31 de diciembre";
+      const months = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+      return `${parseInt(m[3], 10)} de ${months[parseInt(m[2], 10) - 1] || "diciembre"}`;
+    }
+
     async function validateCode(code) {
       const clean = (code || "").trim().toUpperCase();
       if (!clean) {
@@ -510,7 +517,8 @@
         }
 
         if (data.expired) {
-          document.getElementById("unavail-title").textContent = "Esta invitación venció el 28 de diciembre";
+          const limitLabel = formatLimitDate(data.edition && data.edition.expiresAt);
+          document.getElementById("unavail-title").textContent = `Esta invitación venció el ${limitLabel}`;
           document.getElementById("unavail-msg").textContent = "El período para activar pases de regalo ya cerró. Si todavía quieres sumarte antes del inicio, escríbele a Marbelis.";
           document.getElementById("unavail-wa").href = `https://wa.me/${waDefault}?text=${encodeURIComponent("Hola Marbelis, ¿todavía estoy a tiempo de sumarme a Diseña tu Año 2027?")}`;
           showOnly(viewUnavail);
