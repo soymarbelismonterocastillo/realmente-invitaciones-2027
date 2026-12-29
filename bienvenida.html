@@ -209,7 +209,7 @@
 
       <p class="subtitle">
         Tómate un segundo para honrar lo que acabas de hacer: hoy decidiste <strong style="color:#fff;">invertir en ti</strong>, priorizar tu crecimiento y apostarle a una versión más libre y consciente de ti mismo/a.<br /><br />
-        Y lo más hermoso es que vienes desde la <strong style="color:var(--turq);">expansión</strong>: al elegir tu propia transformación, también elegiste compartir, regalar bondad y sembrar abundancia en la vida de otras personas. Todo lo que das con amor vuelve multiplicado.<br /><br />
+        <span id="intro-expansion">Y lo más hermoso es que vienes desde la <strong style="color:var(--turq);">expansión</strong>: al elegir tu propia transformación, también elegiste compartir, regalar bondad y sembrar abundancia en la vida de otras personas. Todo lo que das con amor vuelve multiplicado.<br /><br /></span>
         El <strong style="color:#fff;">1 de enero de 2027 a las 5:00 p.m. (hora Argentina)</strong> comenzamos 5 semanas de inmersión con PNL, hipnosis, reprogramación y energía para transformar tus creencias de raíz y hacer de este <strong style="color:#fff;">2027 —Año 11/2—</strong> el mejor año de tu vida.
       </p>
 
@@ -229,14 +229,14 @@
 
       <!-- PASO 2: PDF GUIA DE INICIO Y NORMAS -->
       <div class="step-box">
-        <span class="step-tag">Paso 2 · Prepárate antes de entrar</span>
+        <span id="step-pdf-tag" class="step-tag">Paso 2 · Prepárate antes de entrar</span>
         <p class="step-desc">Descarga las normas del grupo y tu consigna obligatoria antes del 1 de enero.</p>
         <a class="btn btn-outline" href="/guia-inicio-2027.pdf" target="_blank" rel="noopener">📄 Descargar Guía de Inicio y Normas (PDF)</a>
       </div>
 
       <!-- PASO 3: GRUPO DE WHATSAPP -->
       <div class="step-box">
-        <span class="step-tag">Paso 3 · Súmate a la comunidad del programa</span>
+        <span id="step-group-tag" class="step-tag">Paso 3 · Súmate a la comunidad del programa</span>
         <p id="step-group-desc" class="step-desc">Cuando hayas enviado tus regalos y descargado tu guía, ingresa al grupo exclusivo.</p>
         <a id="btn-welcome-link" class="btn btn-wa" href="#" target="_blank" rel="noopener">💬 INGRESAR AL GRUPO DE WHATSAPP</a>
       </div>
@@ -308,6 +308,54 @@
       const errorEl = document.getElementById("error-box");
       const giftsBtn = document.getElementById("btn-gifts-link");
       const welcomeBtn = document.getElementById("btn-welcome-link");
+      const isDirectAccess =
+        window.location.pathname === "/acceso" ||
+        params.get("modo") === "directo" ||
+        params.get("sin_invitados") === "1";
+
+      function applyNoGiftsLayout() {
+        const giftsStep = document.getElementById("step-gifts");
+        const expansionSpan = document.getElementById("intro-expansion");
+        if (giftsStep) giftsStep.classList.add("hidden");
+        if (expansionSpan) expansionSpan.classList.add("hidden");
+        document.getElementById("step-pdf-tag").textContent = "Paso 1 · Prepárate antes de entrar";
+        document.getElementById("step-group-tag").textContent = "Paso 2 · Súmate a la comunidad del programa";
+        document.getElementById("step-group-desc").textContent = "Cuando hayas descargado tu guía, ingresa al grupo exclusivo de participantes.";
+      }
+
+      if (isDirectAccess && !token) {
+        try {
+          const res = await fetch("/api/invitations?action=edition");
+          const data = await res.json();
+          const edition = (data && data.edition) || {};
+          if (edition.whatsappMarbelis) waDefault = edition.whatsappMarbelis;
+          if (edition.startLabel) {
+            document.getElementById("ok-start").textContent = edition.startLabel.replace("(ARG)", "(hora Argentina)");
+          }
+          const guestName = (params.get("nombre") || "").trim();
+          if (guestName) {
+            document.getElementById("buyer-greeting").textContent = `${guestName}, acabas`;
+          }
+          applyNoGiftsLayout();
+          if (edition.welcomeGroupUrl) {
+            welcomeBtn.href = edition.welcomeGroupUrl;
+            welcomeBtn.textContent = "💬 INGRESAR AL GRUPO DE WHATSAPP";
+          } else {
+            const msg = "¡Hola Marbelis! Ya tengo mi lugar en Diseña tu Año 2027 y quiero ingresar al grupo de participantes.";
+            welcomeBtn.href = `https://wa.me/${waDefault}?text=${encodeURIComponent(msg)}`;
+            welcomeBtn.textContent = "💬 RECIBIR ACCESO POR WHATSAPP";
+          }
+          loadingEl.classList.add("hidden");
+          welcomeEl.classList.remove("hidden");
+          return;
+        } catch {
+          loadingEl.classList.add("hidden");
+          document.getElementById("error-text").textContent = "Error de conexión. Intenta recargar la página.";
+          document.getElementById("error-wa").href = `https://wa.me/${waDefault}`;
+          errorEl.classList.remove("hidden");
+          return;
+        }
+      }
 
       if (!token) {
         loadingEl.classList.add("hidden");
@@ -345,27 +393,31 @@
 
         const limitLabel = formatLimitDate(edition && edition.expiresAt);
         const totalCount = passes.length;
-        const isSingle = totalCount === 1;
-        const availCount = passes.filter((p) => p.status === "DISPONIBLE").length;
-        if (availCount > 0) {
-          document.getElementById("gifts-label").textContent = `Tienes ${availCount} ${availCount === 1 ? "regalo disponible" : "regalos disponibles"}`;
-          if (isSingle) {
-            document.getElementById("gifts-desc").textContent = `Envía tu invitación exclusiva a una persona nueva que sepas que está lista para cambiar su vida (válida hasta el ${limitLabel}).`;
-            giftsBtn.textContent = "🎁 Entrar a entregar mi regalo";
-            document.getElementById("step-group-desc").textContent = "Cuando hayas enviado tu regalo y descargado tu guía, ingresa al grupo exclusivo.";
-          } else {
-            document.getElementById("gifts-desc").textContent = `Envía tus invitaciones exclusivas a personas nuevas que sepas que están listas para cambiar su vida (válidas hasta el ${limitLabel}).`;
-            giftsBtn.textContent = "🎁 Entrar a entregar mis regalos";
-          }
+        if (totalCount === 0 || isDirectAccess) {
+          applyNoGiftsLayout();
         } else {
-          document.getElementById("gifts-label").textContent = isSingle ? "Tu regalo ya está entregado" : `Tus ${totalCount} regalos ya están entregados`;
-          document.getElementById("gifts-desc").textContent = isSingle
-            ? "Puedes entrar en cualquier momento a ver quién activó tu invitación."
-            : "Puedes entrar en cualquier momento a ver quiénes activaron tus invitaciones.";
-          giftsBtn.textContent = isSingle ? "🎁 Ver el estado de mi regalo" : "🎁 Ver el estado de mis regalos";
-        }
+          const isSingle = totalCount === 1;
+          const availCount = passes.filter((p) => p.status === "DISPONIBLE").length;
+          if (availCount > 0) {
+            document.getElementById("gifts-label").textContent = `Tienes ${availCount} ${availCount === 1 ? "regalo disponible" : "regalos disponibles"}`;
+            if (isSingle) {
+              document.getElementById("gifts-desc").textContent = `Envía tu invitación exclusiva a una persona nueva que sepas que está lista para cambiar su vida (válida hasta el ${limitLabel}).`;
+              giftsBtn.textContent = "🎁 Entrar a entregar mi regalo";
+              document.getElementById("step-group-desc").textContent = "Cuando hayas enviado tu regalo y descargado tu guía, ingresa al grupo exclusivo.";
+            } else {
+              document.getElementById("gifts-desc").textContent = `Envía tus invitaciones exclusivas a personas nuevas que sepas que están listas para cambiar su vida (válidas hasta el ${limitLabel}).`;
+              giftsBtn.textContent = "🎁 Entrar a entregar mis regalos";
+            }
+          } else {
+            document.getElementById("gifts-label").textContent = isSingle ? "Tu regalo ya está entregado" : `Tus ${totalCount} regalos ya están entregados`;
+            document.getElementById("gifts-desc").textContent = isSingle
+              ? "Puedes entrar en cualquier momento a ver quién activó tu invitación."
+              : "Puedes entrar en cualquier momento a ver quiénes activaron tus invitaciones.";
+            giftsBtn.textContent = isSingle ? "🎁 Ver el estado de mi regalo" : "🎁 Ver el estado de mis regalos";
+          }
 
-        giftsBtn.href = `/regalo?k=${encodeURIComponent(token)}`;
+          giftsBtn.href = `/regalo?k=${encodeURIComponent(token)}`;
+        }
 
         if (edition && edition.welcomeGroupUrl) {
           welcomeBtn.href = edition.welcomeGroupUrl;
