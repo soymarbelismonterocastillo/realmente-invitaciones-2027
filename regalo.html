@@ -186,7 +186,7 @@
       <h1>Hola <span id="buyer-name"></span>, tienes <span id="passes-count"></span> <span id="passes-word">invitaciones especiales</span></h1>
       <p id="intro-text" class="intro">
         Cuando das con amor, expandes lo que ya estás construyendo en ti. Regálale una de estas invitaciones a alguien que sabes que está lista y quiere la oportunidad de cambiar su vida: a veces un solo gesto despierta una nueva forma de ver y pensar el mundo, y esa transformación sigue expandiéndose en quien lo recibe. El cambio empieza por ti, y hoy te invito a ser parte de esa ola que multiplica vida y despierta nuevos comienzos.<br />
-        <span style="display:inline-block;margin-top:8px;font-size:13.5px;opacity:0.9;">(Este regalo es personal: cada código único sirve para una sola persona nueva, y una vez activado queda utilizado y no puede reutilizarse. Válido hasta el 28 de diciembre.)</span>
+        <span id="intro-limit" style="display:inline-block;margin-top:8px;font-size:13.5px;opacity:0.9;">(Este regalo es personal: cada código único sirve para una sola persona nueva, y una vez activado queda utilizado y no puede reutilizarse. Válido hasta el 31 de diciembre.)</span>
       </p>
     </header>
 
@@ -207,6 +207,14 @@
     const params = new URLSearchParams(window.location.search);
     const token = (params.get("k") || params.get("token") || "").trim();
     let baseImage = null;
+    let limitDateLabel = "31 de diciembre";
+
+    function formatLimitDate(iso) {
+      const m = String(iso || "").match(/^(\d{4})-(\d{2})-(\d{2})/);
+      if (!m) return "31 de diciembre";
+      const months = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+      return `${parseInt(m[3], 10)} de ${months[parseInt(m[2], 10) - 1] || "diciembre"}`;
+    }
 
     function loadBaseImage() {
       return new Promise((resolve) => {
@@ -249,7 +257,7 @@
       const origin = window.location.origin;
       const link = `${origin}/?code=${encodeURIComponent(code)}`;
       const saludo = friendName ? `Hola ${friendName} ✨ ` : "¡Hola! ✨ ";
-      return `${saludo}Hay regalos que llegan en el momento exacto.\n\nPensé en ti porque sé que estás lista para dar un giro real y quiero regalarte un lugar en *Diseña tu Año 2027* con Marbelis Montero.\n\nEs un pase exclusivo para alguien nuevo que quiera la oportunidad de cambiar su vida de verdad y hacer del 2027 un año completamente distinto.\n\n👉 Activa tu invitación única de mi parte aquí antes del 28 de diciembre:\n${link}\n\n🔑 Tu código único: ${code}`;
+      return `${saludo}Hay regalos que llegan en el momento exacto.\n\nPensé en ti porque sé que estás lista para dar un giro real y quiero regalarte un lugar en *Diseña tu Año 2027* con Marbelis Montero.\n\nEs un pase exclusivo para alguien nuevo que quiera la oportunidad de cambiar su vida de verdad y hacer del 2027 un año completamente distinto.\n\n👉 Activa tu invitación única de mi parte aquí antes del ${limitDateLabel}:\n${link}\n\n🔑 Tu código único: ${code}`;
     }
 
     async function init() {
@@ -280,13 +288,17 @@
       }
 
       const { buyer, passes, edition } = res.d;
+      limitDateLabel = formatLimitDate(edition && edition.expiresAt);
       const isSingle = passes.length === 1;
       document.getElementById("buyer-name").textContent = buyer.name;
       document.getElementById("passes-count").textContent = passes.length;
       document.getElementById("passes-word").textContent = isSingle ? "invitación especial" : "invitaciones especiales";
       if (isSingle) {
-        document.getElementById("intro-text").innerHTML = `Cuando das con amor, expandes lo que ya estás construyendo en ti. Regálale esta invitación a alguien que sabes que está lista y quiere la oportunidad de cambiar su vida: a veces un solo gesto despierta una nueva forma de ver y pensar el mundo, y esa transformación sigue expandiéndose en quien lo recibe. El cambio empieza por ti, y hoy te invito a ser parte de esa ola que multiplica vida y despierta nuevos comienzos.<br /><span style="display:inline-block;margin-top:8px;font-size:13.5px;opacity:0.9;">(Este regalo es personal: este código único sirve para una sola persona nueva, y una vez activado queda utilizado y no puede reutilizarse. Válido hasta el 28 de diciembre.)</span>`;
+        document.getElementById("intro-text").innerHTML = `Cuando das con amor, expandes lo que ya estás construyendo en ti. Regálale esta invitación a alguien que sabes que está lista y quiere la oportunidad de cambiar su vida: a veces un solo gesto despierta una nueva forma de ver y pensar el mundo, y esa transformación sigue expandiéndose en quien lo recibe. El cambio empieza por ti, y hoy te invito a ser parte de esa ola que multiplica vida y despierta nuevos comienzos.<br /><span style="display:inline-block;margin-top:8px;font-size:13.5px;opacity:0.9;">(Este regalo es personal: este código único sirve para una sola persona nueva, y una vez activado queda utilizado y no puede reutilizarse. Válido hasta el ${limitDateLabel}.)</span>`;
         document.getElementById("next-steps-text").textContent = "Cuando termines de entregar tu regalo, continúa con tu preparación antes del 1 de enero:";
+      } else {
+        const limitEl = document.getElementById("intro-limit");
+        if (limitEl) limitEl.textContent = `(Este regalo es personal: cada código único sirve para una sola persona nueva, y una vez activado queda utilizado y no puede reutilizarse. Válido hasta el ${limitDateLabel}.)`;
       }
       const welcomeHref = `/bienvenida?k=${encodeURIComponent(token)}`;
       document.getElementById("back-welcome-top").href = welcomeHref;
