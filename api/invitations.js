@@ -192,6 +192,21 @@ module.exports = async function handler(req, res) {
         });
       }
 
+      if (action === "edition") {
+        const { db } = await readDb();
+        return sendJson(res, 200, {
+          ok: true,
+          edition: {
+            code: db.edition.code,
+            name: db.edition.name,
+            startLabel: db.edition.startLabel,
+            expiresAt: db.edition.expiresAt,
+            welcomeGroupUrl: db.edition.welcomeGroupUrl || "",
+            whatsappMarbelis: db.edition.whatsappMarbelis || "5491134035203"
+          }
+        });
+      }
+
       if (action === "kit") {
         const token = (urlObj.searchParams.get("token") || "").trim();
         if (!token) {
@@ -398,8 +413,9 @@ module.exports = async function handler(req, res) {
         if (!name) {
           return sendJson(res, 400, { ok: false, error: "Escribe el nombre de quien compró." });
         }
+        const isNoPasses = ticket === "solo_acceso";
         const isVip = ticket === "vip" || ticket === "fundadora_vip";
-        const passesCount = isVip ? 2 : 1;
+        const passesCount = isNoPasses ? 0 : (isVip ? 2 : 1);
 
         const result = await mutateDb((db) => {
           const buyerId = "B-" + randomCodePart(6);
