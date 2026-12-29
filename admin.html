@@ -257,7 +257,7 @@
       <div class="row-2">
         <div>
           <label for="cfg-exp">Fecha límite para canjear invitaciones (ISO)</label>
-          <input id="cfg-exp" type="text" placeholder="2026-12-28T23:59:59-03:00" />
+          <input id="cfg-exp" type="text" placeholder="2026-12-31T23:59:59-03:00" />
         </div>
         <div>
           <label for="cfg-start">Texto de fecha de inicio</label>
@@ -313,15 +313,23 @@
       return data;
     }
 
+    function formatLimitDate(iso) {
+      const m = String(iso || "").match(/^(\d{4})-(\d{2})-(\d{2})/);
+      if (!m) return "31 de diciembre";
+      const months = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+      return `${parseInt(m[3], 10)} de ${months[parseInt(m[2], 10) - 1] || "diciembre"}`;
+    }
+
     function buyerMessage(buyer) {
       const welcomeUrl = `${window.location.origin}/bienvenida?k=${encodeURIComponent(buyer.kitToken)}`;
       const isSingle = Number(buyer.passesCount) === 1;
+      const limitLabel = formatLimitDate(dashData && dashData.edition && dashData.edition.expiresAt);
       const giftLine = isSingle
         ? `1️⃣ Tu *1 invitación especial* para regalar a una persona nueva`
         : `1️⃣ Tus *${buyer.passesCount} invitaciones especiales* para regalar a personas nuevas`;
       const validLine = isSingle
-        ? `*(Recuerda que tu invitación de regalo es válida hasta el 28 de diciembre).*`
-        : `*(Recuerda que las invitaciones de regalo son válidas hasta el 28 de diciembre).*`;
+        ? `*(Recuerda que tu invitación de regalo es válida hasta el ${limitLabel}).*`
+        : `*(Recuerda que las invitaciones de regalo son válidas hasta el ${limitLabel}).*`;
       return `¡Hola ${buyer.name}! ✨ Qué alegría celebrar que ya tienes tu lugar confirmado en *Diseña tu Año 2027*.\n\nAquí tienes tu enlace personal de bienvenida con tus siguientes pasos:\n${giftLine}\n2️⃣ Tu *Guía de Inicio y Normas (PDF)*\n3️⃣ El acceso directo al *Grupo de WhatsApp* del programa\n\n👉 Entra aquí para comenzar:\n${welcomeUrl}\n\n${validLine}`;
     }
 
