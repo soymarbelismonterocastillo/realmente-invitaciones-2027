@@ -180,6 +180,7 @@ module.exports = async function handler(req, res) {
           ok: true,
           code: item.code,
           status: item.status,
+          kind: item.kind || "gift",
           expired,
           buyerName: item.buyerName,
           edition: {
@@ -322,7 +323,7 @@ module.exports = async function handler(req, res) {
               (normalizeEmail(c.guestEmail) === guestEmail ||
                 (normPhone && normalizePhone(c.guestWhatsapp) === normPhone))
           );
-          if (duplicateGuest && !item.allowException) {
+          if (duplicateGuest && !item.allowException && item.kind !== "direct") {
             return {
               abort: true,
               response: {
@@ -350,6 +351,7 @@ module.exports = async function handler(req, res) {
               body: {
                 ok: true,
                 code: item.code,
+                kind: item.kind || "gift",
                 guestName: item.guestName,
                 buyerName: item.buyerName,
                 edition: {
@@ -413,9 +415,9 @@ module.exports = async function handler(req, res) {
         if (!name) {
           return sendJson(res, 400, { ok: false, error: "Escribe el nombre de quien compró." });
         }
-        const isNoPasses = ticket === "solo_acceso";
+        const isDirect = ticket === "solo_acceso";
         const isVip = ticket === "vip" || ticket === "fundadora_vip";
-        const passesCount = isNoPasses ? 0 : (isVip ? 2 : 1);
+        const passesCount = isDirect ? 1 : (isVip ? 2 : 1);
 
         const result = await mutateDb((db) => {
           const buyerId = "B-" + randomCodePart(6);
@@ -428,6 +430,7 @@ module.exports = async function handler(req, res) {
             id: buyerId,
             name,
             ticket,
+            kind: isDirect ? "direct" : "gift",
             passesCount,
             kitToken,
             note,
@@ -438,6 +441,7 @@ module.exports = async function handler(req, res) {
           const createdCodes = [];
           for (let i = 0; i < passesCount; i++) {
             const codeObj = createUniqueCode(db, edCode, prefix, buyerId, name, now);
+            if (isDirect) codeObj.kind = "direct";
             db.codes.push(codeObj);
             createdCodes.push(codeObj);
           }
