@@ -327,12 +327,12 @@
     <!-- PASO 2: FORMULARIO DE REGISTRO -->
     <section id="view-form" class="hidden">
       <div class="gift-banner">
-        <div class="from"><span id="inviter-name">—</span> te eligió para regalarte este lugar</div>
+        <div id="banner-headline" class="from"><span id="inviter-name">—</span> te eligió para regalarte este lugar</div>
         <div class="meta" id="edition-dates">Inicio: 1 de enero de 2027 · 5:00 p.m. (ARG)</div>
         <div class="code-pill" id="pill-code">—</div>
       </div>
 
-      <div class="prompt-box">
+      <div id="prompt-box" class="prompt-box">
         La vida está llena de posibilidades y oportunidades, y en este momento una tocó tu puerta. Si decides tomarla, coloca tus datos y activa tu lugar.
         <small>Esta invitación es personal: si tú no la aprovechas, nadie más podrá usarla.</small>
       </div>
@@ -349,7 +349,7 @@
 
         <label class="check-row">
           <input id="confirm-first" type="checkbox" />
-          <span>Confirmo que es mi primera vez en <strong>Diseña tu Año</strong> y que aún no he participado en programas o sesiones anteriores.</span>
+          <span id="confirm-label">Confirmo que es mi primera vez en <strong>Diseña tu Año</strong> y que aún no he participado en programas o sesiones anteriores.</span>
         </label>
 
         <button id="btn-redeem" class="btn" type="submit">ESTOY LISTO/A PARA DISEÑAR MI AÑO 2027</button>
@@ -372,7 +372,7 @@
       <div class="eyebrow">¡Estás adentro!</div>
       <h2 style="font-family:'Jost',sans-serif;font-size:24px;line-height:1.25;color:#fff;"><span id="ok-name"></span>, acabas de iniciar un viaje sin vuelta atrás.</h2>
       <p class="subtitle" style="margin-top:12px;">
-        Tómate un segundo para sentir y comprometerte con lo que acabas de hacer. <strong id="ok-inviter" style="color:var(--turq);"></strong> pensó en ti, y lo más importante es que tú acabas de elegirte.<br /><br />
+        <span id="ok-intro-line">Tómate un segundo para sentir y comprometerte con lo que acabas de hacer. <strong id="ok-inviter" style="color:var(--turq);"></strong> pensó en ti, y lo más importante es que tú acabas de elegirte.</span><br /><br />
         Prepárate, porque el <strong style="color:#fff;">1 de enero de 2027 a las 5:00 p.m. (hora Argentina)</strong> empieza una experiencia diseñada para transformar tus pensamientos, soltar de raíz las creencias que te limitaban, despertar tu poder interior y convertir este <strong style="color:#fff;">2027 —Año 11/2—</strong> en el mejor año de tu vida.<br /><br />
         El lugar ya es tuyo. Solo comprométete a estar ahí con toda la energía y disposición cuando todo comience.
       </p>
@@ -397,6 +397,7 @@
   <script>
     const params = new URLSearchParams(window.location.search);
     let currentCode = (params.get("code") || "").trim().toUpperCase();
+    let currentKind = "gift";
     let waDefault = "5491134035203";
 
     const viewCode = document.getElementById("view-code");
@@ -525,7 +526,15 @@
           return;
         }
 
-        document.getElementById("inviter-name").textContent = data.buyerName;
+        currentKind = data.kind || "gift";
+        if (currentKind === "direct") {
+          document.getElementById("banner-headline").innerHTML = `Tu lugar en <span>Diseña tu Año 2027</span> te espera`;
+          document.getElementById("prompt-box").innerHTML = `Completa tus datos para confirmar tu inscripción y recibir de inmediato la Guía de Inicio (PDF) y el acceso al Grupo de WhatsApp.<small>Esta invitación es personal y válida para una sola persona.</small>`;
+          document.getElementById("confirm-label").innerHTML = `Confirmo mis datos para activar mi lugar en <strong>Diseña tu Año 2027</strong>.`;
+        } else {
+          document.getElementById("banner-headline").innerHTML = `<span id="inviter-name"></span> te eligió para regalarte este lugar`;
+          document.getElementById("inviter-name").textContent = data.buyerName;
+        }
         document.getElementById("pill-code").textContent = data.code;
         if (data.edition && data.edition.startLabel) {
           document.getElementById("edition-dates").textContent = `Inicio: ${data.edition.startLabel}`;
@@ -574,7 +583,11 @@
         }
 
         document.getElementById("ok-name").textContent = data.guestName;
-        document.getElementById("ok-inviter").textContent = data.buyerName;
+        if ((data.kind || currentKind) === "direct") {
+          document.getElementById("ok-intro-line").innerHTML = `Tómate un segundo para sentir y comprometerte con lo que acabas de hacer. Hoy decidiste <strong style="color:var(--turq);">elegirte</strong> y dar un paso firme hacia tu transformación.`;
+        } else {
+          document.getElementById("ok-inviter").textContent = data.buyerName;
+        }
         if (data.edition && data.edition.startLabel) {
           document.getElementById("ok-start").textContent = `${data.edition.startLabel.replace("(ARG)", "(hora Argentina)")}`;
         }
