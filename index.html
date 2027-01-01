@@ -363,6 +363,13 @@
         <div class="from" id="unavail-title">Invitación no disponible</div>
         <div class="meta" id="unavail-msg" style="margin-top:8px;color:#f8efff;"></div>
       </div>
+      <div id="recover-box" class="details-card hidden" style="margin-top:16px;margin-bottom:14px;">
+        <p style="font-family:'Jost',sans-serif;font-weight:700;color:var(--turq);margin-bottom:4px;">¿Ya te registraste con este enlace?</p>
+        <p style="font-size:13.5px;color:var(--muted);margin-bottom:10px;">Si ya enviaste tus datos y necesitas volver a ver tu Guía PDF y el enlace al Grupo de WhatsApp, ingresa el correo electrónico o WhatsApp con el que te registraste:</p>
+        <input id="recover-identity" type="text" placeholder="Tu correo o WhatsApp" autocomplete="off" />
+        <button id="btn-recover" class="btn" style="margin-top:12px;" type="button">Recuperar mi acceso al grupo</button>
+        <div id="recover-error" class="msg"></div>
+      </div>
       <a id="unavail-wa" class="btn btn-outline" href="#" target="_blank" rel="noopener">Escribirle a Marbelis por WhatsApp</a>
     </section>
 
@@ -501,10 +508,16 @@
           waDefault = data.edition.whatsappMarbelis;
         }
 
+        const recoverBox = document.getElementById("recover-box");
+        const recoverErr = document.getElementById("recover-error");
+        if (recoverBox) recoverBox.classList.add("hidden");
+        if (recoverErr) recoverErr.className = "msg";
+
         if (data.status === "CANJEADO") {
           document.getElementById("unavail-title").textContent = "Esta invitación ya fue utilizada";
           document.getElementById("unavail-msg").textContent = "Cada código único permite registrar a una sola persona nueva. Si deseas sumarte a Diseña tu Año 2027, escríbele a Marbelis por WhatsApp.";
           document.getElementById("unavail-wa").href = `https://wa.me/${waDefault}?text=${encodeURIComponent("Hola Marbelis, quiero sumarme a Diseña tu Año 2027.")}`;
+          if (recoverBox) recoverBox.classList.remove("hidden");
           showOnly(viewUnavail);
           return;
         }
@@ -551,6 +564,61 @@
       validateCode(val);
     });
 
+    function renderSuccess(data) {
+      document.getElementById("ok-name").textContent = data.guestName;
+      if ((data.kind || currentKind) === "direct") {
+        document.getElementById("ok-intro-line").innerHTML = `Tómate un segundo para sentir y comprometerte con lo que acabas de hacer. Hoy decidiste <strong style="color:var(--turq);">elegirte</strong> y dar un paso firme hacia tu transformación.`;
+      } else {
+        document.getElementById("ok-intro-line").innerHTML = `Tómate un segundo para sentir y comprometerte con lo que acabas de hacer. <strong id="ok-inviter" style="color:var(--turq);"></strong> pensó en ti, y lo más importante es que tú acabas de elegirte.`;
+        document.getElementById("ok-inviter").textContent = data.buyerName;
+      }
+      if (data.edition && data.edition.startLabel) {
+        document.getElementById("ok-start").textContent = `${data.edition.startLabel.replace("(ARG)", "(hora Argentina)")}`;
+      }
+      const welcomeBtn = document.getElementById("btn-welcome-link");
+      if (data.edition && data.edition.welcomeGroupUrl) {
+        welcomeBtn.href = data.edition.welcomeGroupUrl;
+        welcomeBtn.textContent = "💬 INGRESAR AL GRUPO DE WHATSAPP";
+      } else {
+        const wa = (data.edition && data.edition.whatsappMarbelis) || waDefault;
+        const msg = `¡Hola Marbelis! Soy ${data.guestName}. Acabo de activar mi invitación de ${data.buyerName} (código ${data.code}) para Diseña tu Año 2027. ¡Quiero sumarme al grupo de participantes!`;
+        welcomeBtn.href = `https://wa.me/${wa}?text=${encodeURIComponent(msg)}`;
+        welcomeBtn.textContent = "💬 RECIBIR ACCESO POR WHATSAPP";
+      }
+      showOnly(viewSuccess);
+    }
+
+    document.getElementById("btn-recover").addEventListener("click", async () => {
+      const errBox = document.getElementById("recover-error");
+      errBox.className = "msg";
+      const identity = document.getElementById("recover-identity").value.trim();
+      if (!identity) {
+        showMsg(errBox, "Ingresa el correo o WhatsApp con el que te registraste.");
+        return;
+      }
+      const btn = document.getElementById("btn-recover");
+      btn.disabled = true;
+      btn.textContent = "Verificando...";
+      try {
+        const res = await fetch("/api/invitations", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ action: "recover", code: currentCode, identity })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          showMsg(errBox, data.error || "No pudimos validar tus datos.");
+          return;
+        }
+        renderSuccess(data);
+      } catch {
+        showMsg(errBox, "Error de conexión. Intenta nuevamente.");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Recuperar mi acceso al grupo";
+      }
+    });
+
     document.getElementById("redeem-form").addEventListener("submit", async (e) => {
       e.preventDefault();
       const errBox = document.getElementById("form-error");
@@ -582,27 +650,7 @@
           return;
         }
 
-        document.getElementById("ok-name").textContent = data.guestName;
-        if ((data.kind || currentKind) === "direct") {
-          document.getElementById("ok-intro-line").innerHTML = `Tómate un segundo para sentir y comprometerte con lo que acabas de hacer. Hoy decidiste <strong style="color:var(--turq);">elegirte</strong> y dar un paso firme hacia tu transformación.`;
-        } else {
-          document.getElementById("ok-inviter").textContent = data.buyerName;
-        }
-        if (data.edition && data.edition.startLabel) {
-          document.getElementById("ok-start").textContent = `${data.edition.startLabel.replace("(ARG)", "(hora Argentina)")}`;
-        }
-        const welcomeBtn = document.getElementById("btn-welcome-link");
-        if (data.edition && data.edition.welcomeGroupUrl) {
-          welcomeBtn.href = data.edition.welcomeGroupUrl;
-          welcomeBtn.textContent = "💬 INGRESAR AL GRUPO DE WHATSAPP";
-          showOnly(viewSuccess);
-        } else {
-          const wa = (data.edition && data.edition.whatsappMarbelis) || waDefault;
-          const msg = `¡Hola Marbelis! Soy ${data.guestName}. Acabo de activar mi invitación de ${data.buyerName} (código ${data.code}) para Diseña tu Año 2027. ¡Quiero sumarme al grupo de participantes!`;
-          welcomeBtn.href = `https://wa.me/${wa}?text=${encodeURIComponent(msg)}`;
-          welcomeBtn.textContent = "💬 RECIBIR ACCESO POR WHATSAPP";
-          showOnly(viewSuccess);
-        }
+        renderSuccess(data);
       } catch {
         showMsg(errBox, "Error de conexión. Intenta nuevamente.");
         btn.disabled = false;
