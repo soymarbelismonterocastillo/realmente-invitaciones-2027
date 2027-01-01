@@ -175,7 +175,7 @@ module.exports = async function handler(req, res) {
             error: "No encontramos ese código. Revisa que esté bien escrito o pídele el enlace nuevamente a quien te invitó."
           });
         }
-        const expired = isExpired(db.edition.expiresAt);
+        const expired = isExpired(db.edition.expiresAt) && !item.allowException;
         return sendJson(res, 200, {
           ok: true,
           code: item.code,
@@ -366,6 +366,48 @@ module.exports = async function handler(req, res) {
         }, `feat: redeem invitation ${rawCode}`);
 
         return sendJson(res, result.status, result.body);
+      }
+
+      if (action === "recover") {
+        const rawCode = String(body.code || "").trim().toUpperCase();
+        const identity = String(body.identity || "").trim();
+        if (!rawCode || !identity) {
+          return sendJson(res, 400, {
+            ok: false,
+            error: "Ingresa el correo o WhatsApp con el que te registraste."
+          });
+        }
+        const { db } = await readDb();
+        const item = db.codes.find((c) => c.code === rawCode);
+        if (!item || item.status !== "CANJEADO") {
+          return sendJson(res, 404, {
+            ok: false,
+            error: "No encontramos un registro activo para este código."
+          });
+        }
+        const normEmail = normalizeEmail(identity);
+        const normPhone = normalizePhone(identity);
+        const emailMatch = normEmail && item.guestEmail && normalizeEmail(item.guestEmail) === normEmail;
+        const phoneMatch = normPhone.length >= 7 && item.guestWhatsapp && normalizePhone(item.guestWhatsapp) === normPhone;
+        if (!emailMatch && !phoneMatch) {
+          return sendJson(res, 403, {
+            ok: false,
+            error: "Ese correo o WhatsApp no coincide con el registro de esta invitación."
+          });
+        }
+        return sendJson(res, 200, {
+          ok: true,
+          code: item.code,
+          kind: item.kind || "gift",
+          guestName: item.guestName,
+          buyerName: item.buyerName,
+          edition: {
+            name: db.edition.name,
+            startLabel: db.edition.startLabel,
+            welcomeGroupUrl: db.edition.welcomeGroupUrl || "",
+            whatsappMarbelis: db.edition.whatsappMarbelis || "5491134035203"
+          }
+        });
       }
 
       // Admin endpoints below
